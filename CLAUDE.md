@@ -100,6 +100,7 @@ This product **bundles its own copy** of the decode engine in `Claude McNally P2
 - **"IMBE" is not a separate codec here.** Jim's BK spec names its vocoder "Third Generation Enhanced IMBE … AMBE+2 V1.80"; in modern radios the Phase-1 full-rate voice is just the full-rate mode of the same AMBE+2 dual-rate chip. Don't treat IMBE as a separate/incompatible obstacle — it's the AMBE+2 family throughout, which is exactly why the DVstick (same family) decodes it.
 - **Receive-only, always.** Never transmit or alter a radio.
 - Deliver files to Jim's Downloads via the bridge; **bump the version on every change** (the window-title version is his tell for what's running); give a changed file a new distinct name.
+- **TABLET delivery path (2026-11-28):** files destined for the **tablet** go to **`C:\Shared`** on Jim's PC — a Windows LAN share the tablet (`192.168.2.170`) reaches at `\\192.168.2.43` with a throwaway local account `share`/`share` (the Microsoft-account/Windows-Hello PIN blocks plain SMB auth, so a local account was the fix). This REPLACES the USB shuffle. First bridge write to `C:\Shared` may need a one-time folder-access grant.
 
 ## Site & docs/
 
