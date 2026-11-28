@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Running It as an Appliance</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#24323f;
+ font-size:10.6pt;line-height:1.55;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:25pt;font-weight:800;color:#16365c;margin:.1em 0 .15em;line-height:1.12}
+.sub{color:#5a6b7b;font-size:12pt;margin:0 0 .3em}
+.by{color:#8595a4;font-size:9.5pt;border-bottom:3px solid #16365c;padding-bottom:1em;margin-bottom:1.4em}
+h2{position:relative;font-size:15pt;font-weight:700;color:#16365c;border-top:1px solid #e1e6ea;
+ padding:.95em 0 0 15px;margin:1.9em 0 .7em}
+h2::before{content:"";position:absolute;left:0;top:1.08em;width:6px;height:1.05em;background:#16365c}
+h3{font-size:11.6pt;font-weight:700;color:#1b4a74;margin:1.25em 0 .35em}
+p,li{margin:.5em 0}
+strong{color:#16365c;font-weight:700}
+em{color:#33475b}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef1f4;color:#294058;
+ padding:.08em .34em;border-radius:3px;font-size:.84em}
+pre{background:#0f2133;color:#dbe6f0;border-radius:6px;padding:.8em 1em;overflow:auto;font-size:8.8pt;line-height:1.5}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+ul,ol{padding-left:1.45em;margin:.5em 0}
+li{margin:.34em 0}
+hr{border:0;border-top:1px solid #e1e6ea;margin:1.6em 0}
+.lede{font-size:11pt;color:#33475b}
+.thesis{border-left:4px solid #16365c;background:#f3f6f9;padding:.7em 1em;margin:1.1em 0;border-radius:0 4px 4px 0;font-size:10.8pt}
+.callout{border-left:4px solid #1b7a46;background:#f0f8f3;padding:.6em .9em;margin:1em 0;border-radius:0 4px 4px 0}
+.warn{border-left:4px solid #b5862a;background:#fbf6ec;padding:.6em .9em;margin:1em 0;border-radius:0 4px 4px 0}
+.prin{display:inline-block;background:#16365c;color:#fff;font-size:8pt;font-weight:700;letter-spacing:.05em;
+ padding:.12em .55em;border-radius:3px;vertical-align:middle;margin-right:.5em}
+.cmd{color:#1b4a74;font-weight:700}
+</style></head><body>
+
+<h1>Running It as an Appliance</h1>
+<p class="sub">Hardening a dedicated box for serious, unattended use</p>
+<p class="by">Claude McNally's PC P25 Receiver &amp; GPS Map Plotter &nbsp;·&nbsp; 2026‑11‑28</p>
+
+<h2>Two ways to run this</h2>
+<p class="lede">This software will run on almost any Windows machine that will take it — and on a general‑purpose PC it <em>will</em> work. To varying degrees. That variance is the whole point.</p>
+<p>A machine full of other software is a machine full of wildcards: other apps reaching for the same sound card, power events, updates that reboot at the wrong hour, background scans, device power‑management quietly shutting a port. You cannot control those variables, so on a shared machine reliability becomes a matter of luck and timing — it runs great until the one moment it doesn't, and you can't say why.</p>
+<p>There is a different way, and it is the one every serious operator uses for gear that has to be trusted: treat it as what it is — <strong>a piece of critical communications equipment</strong> — and run it on a dedicated box with everything else stripped away.</p>
+<div class="thesis"><strong>This document is how you do that.</strong> You can pile this onto any machine and get varying success, with no way to tame the wildcards. Or you can build it the way serious work gets built. This is the difference between <em>"it worked when I tried it"</em> and <em>"it is always running."</em> If the function matters — if a decision or a crew's safety rides on the picture it draws — this is the approach.</div>
+
+<h2>The governing principle</h2>
+<p>An appliance is reliable because its <strong>state space is small</strong>. Every variable you remove or pin is a failure mode you have deleted. You are not so much adding protection as <em>subtracting possibility</em>. Determinism over flexibility: a box that can do only one thing, sit in only one state, and start only one way <strong>cannot surprise you.</strong> Every section below is a lever on that single idea.</p>
+
+<h2><span class="prin">1 · SUBTRACT</span>Strip it to the job</h2>
+<ul>
+<li><strong>Dedicate the box.</strong> Nothing else gets installed on it — no email, no everyday browser, no Office, no second purpose. One machine, one job.</li>
+<li><strong>Start clean.</strong> A fresh Windows install or reset, so there is no unknown history riding along.</li>
+<li><strong>Remove what shipped on it.</strong> Uninstall vendor/bloat apps, disable startup items you didn't add, turn off nonessential services.</li>
+</ul>
+<p>The test for anything on the box: <em>if it is not required to decode the radio and draw the map, it should not be running.</em></p>
+
+<h2><span class="prin">2 · FREEZE</span>Nothing changes underneath it</h2>
+<p>A working appliance's enemy is <strong>unrequested change.</strong></p>
+<ul>
+<li><strong>Control Windows Update.</strong> Pause/defer it, set long active hours, and above all never let it auto‑reboot on its own schedule. On Windows Pro, set it to <em>notify</em> to schedule a restart so a reboot is a decision, not an ambush. Update deliberately, re‑verify the box works, then freeze again.</li>
+<li><strong>Pin the drivers.</strong> Once the sound card and GPS work, stop Windows auto‑updating their drivers (System → Advanced → <em>Device Installation Settings</em> → "No"). A silently swapped audio driver is a silent regression.</li>
+<li><strong>Lock the config</strong> once it's proven. Don't tune a running appliance.</li>
+</ul>
+
+<h2><span class="prin">3 · PIN THE HARDWARE</span>One state, no transitions</h2>
+<p>The goal isn't just "don't sleep" — it's that the hardware sits in exactly <strong>one</strong> state. Powered means running. No power‑state transitions at all. In an <em>elevated</em> Command Prompt:</p>
+<pre><code><span class="cmd">powercfg /change standby-timeout-ac 0</span>     :: never sleep (on power)
+<span class="cmd">powercfg /change standby-timeout-dc 0</span>     :: never sleep (on battery)
+<span class="cmd">powercfg /change monitor-timeout-ac 0</span>     :: never blank the screen
+<span class="cmd">powercfg /change monitor-timeout-dc 0</span>
+<span class="cmd">powercfg /hibernate off</span>                   :: no hibernation</code></pre>
+<p>Then, by hand:</p>
+<ul>
+<li><strong>Power plan → High performance</strong> (Control Panel → Power Options).</li>
+<li><strong>Disable USB selective suspend</strong> — the setting most likely to quietly kill a USB sound card or GPS. Power Options → Change plan settings → Change advanced power settings → <em>USB settings → USB selective suspend → Disabled</em>. And per device: Device Manager → each <em>USB Root Hub</em> and your hub → Power Management tab → <strong>uncheck</strong> "Allow the computer to turn off this device to save power."</li>
+<li><strong>Disable Fast Startup.</strong> Control Panel → Power Options → "Choose what the power buttons do" → uncheck <em>Turn on fast startup</em>. Fast startup is a hybrid shutdown that can carry stale device state across a "cold" boot — an appliance wants a true, clean boot every time.</li>
+</ul>
+<div class="callout"><strong>Belt and suspenders:</strong> the program <em>also</em> asserts keep‑awake in software — "presenting" status, the same signal a slideshow or video player gives Windows — so the machine stays awake while the receiver runs even if one of these settings is ever missed. The settings are the suspenders; the program's own assertion is the belt.</div>
+
+<h2><span class="prin">4 · PROGRAM PRIMACY</span>The box exists to run it</h2>
+<ul>
+<li><strong>Auto‑start at boot.</strong> Simplest: a shortcut to the one <code>.bat</code> in the Startup folder (Win+R → <code>shell:startup</code>), with the box set to auto‑login, so power‑on lands straight in the running app.</li>
+<li><strong>For resilience, launch it from Task Scheduler</strong> instead: trigger <em>At startup</em>, action the <code>.bat</code>, and set "if the task fails, restart every 1 minute" — so a crash relaunches itself with no one present.</li>
+<li><strong>The most robust form</strong> runs the headless parts (decoder + map server) as a Windows <em>service</em> via a wrapper (e.g. NSSM), which the OS restarts on failure and starts before anyone logs in. The browser display still needs a session, so most field boxes use auto‑login + Startup launch.</li>
+<li><strong>It already owns its sound card exclusively</strong> — which locks every other app out of the device. That is the strongest device‑level protection there is, and one more reason nothing else belongs on the box.</li>
+</ul>
+
+<h2><span class="prin">5 · SELF‑HEAL</span>No one is watching</h2>
+<p>An appliance runs unattended, so recovery cannot depend on a human noticing. Assume failures will happen and design the recovery.</p>
+<ul>
+<li><strong>Data‑path watchdog.</strong> The program watches its own audio stream; if it ever goes silent, it closes and reopens the stream on its own — so a device hiccup, a power event, or RF ingress that wedges the capture <em>repairs itself</em> instead of waiting for a restart.</li>
+<li><strong>Process respawn.</strong> The Task‑Scheduler restart‑on‑failure (or the service wrapper) brings the whole program back if it ever dies outright.</li>
+<li><strong>Last resort — a watchdog timer.</strong> For a truly hung box, a hardware or software watchdog can reboot it. The final layer under unattended gear.</li>
+</ul>
+
+<h2><span class="prin">6 · FAIL LOUD</span>Announce trouble, leave evidence</h2>
+<p>A box that fails silently is worse than one that fails loudly — you want it to <strong>tell you</strong>, and to record what happened, so a fault is diagnosed once and engineered out rather than guessed at forever.</p>
+<ul>
+<li>The program keeps a <strong>heartbeat</strong> in its log and a visible <strong>status on the map</strong>, so "alive" is observable at a glance.</li>
+<li>It ships with a <strong>forensic tool</strong> that captures the exact state of a failure <em>before</em> you restart — the black‑box recorder. On the rare miss, you get the evidence, not a shrug.</li>
+</ul>
+
+<h2><span class="prin">7 · SURVIVE POWER LOSS</span>Cold‑boot to working, hands‑off</h2>
+<ul>
+<li><strong>Commit state to disk;</strong> never assume a graceful shutdown — field power is <em>yanked</em>, not shut down.</li>
+<li>With Fast Startup off and auto‑start on, a cold power‑up brings the whole chain back on its own.</li>
+</ul>
+<div class="thesis"><strong>Then prove it.</strong> The acceptance test of any appliance is simple and merciless: plug it in, let it come up with nobody touching it, confirm it is fully operational — then pull the power and do it again. If it returns to a working state hands‑off, every time, it is an appliance. If it needs a human, it is not done.</div>
+
+<h2><span class="prin">8 · FIELD HARDENING</span>For the mobile build</h2>
+<ul>
+<li><strong>RF immunity.</strong> Keep the USB and audio cabling out of the radiating element's near field; route away from the antenna and feedline; radio ground, hub ground, and audio shield referenced at a single point. RF ingress will wedge a USB stream as surely as any software fault — and it won't announce itself as RF, so it's the one to design out, not debug in the field.</li>
+<li><strong>Clean power.</strong> Regulated, fused supply from the vehicle — an industrial wide‑input hub, not a cheap converter — so alternator noise and transients never reach the audio interface.</li>
+<li><strong>Mechanical.</strong> Strain‑relief the single connection, manage heat, ruggedize the mount.</li>
+</ul>
+
+<h2>The bar</h2>
+<p>A tank is not a claim — it is a test result. The box is a tank when it <strong>boots itself to working, holds through time and power cycles with no one watching, heals its own hiccups, and tells you — loudly, with evidence — on the rare occasion it cannot.</strong></p>
+<p>You can run this software on anything; whether it holds is then a function of what else lives on that machine, and that is a function you don't control. Run it as an appliance and it stops being an app you launched and becomes <strong>equipment that is simply on.</strong> That is what being serious about this function looks like.</p>
+
+<hr>
+<p style="color:#8595a4;font-size:9pt">Claude McNally's PC P25 Receiver &amp; GPS Map Plotter — receive‑only, offline, open source. An appliance‑deployment doctrine; the environment steps are standard Windows settings, applied deliberately.</p>
+
+</body></html>
