@@ -30,6 +30,16 @@ This product **bundles its own copy** of the decode engine in `Claude McNally P2
 
 ## Current state  *(update this when it changes)*
 
+**2026-11-28 (pm) — VERSION SPLIT LOCKED (Jim): v2.6 = the LAST "lite install"; v3.0 = the APPLIANCE line. v2.7 is CANCELLED — its two edits roll into 3.0.** The two deployments diverge, so they split: **2.6 = software you launch and operate** (run-on-any-PC, pip the 4 libs, one-click, the public flagship — stays pristine/stable); **3.0 = a box that boots into service and serves itself** (dedicated stripped tablet, hands-off). **Architecture rule: the decode engine stays SHARED and sealed — v3.0 = the exact v2.6 receiver + an APPLIANCE LAYER wrapped around it, NOT a forked decoder** (engine fixes flow to both; Jim's "reuse the validated kernel, don't patchwork" rule). **v3.0 FEATURE SET (everything it adds over 2.6):**
+  - *Serves its own Wi-Fi (no router):* auto-bring-up its own hotspot on start (WinRT autoscript, PROVEN 11-28); hotspot **auto-off disabled** (holds unattended); recognizable SSID + crew-typable password; firewall open for `:8080` on the hotspot; loopback-adapter so it starts with **no uplink** (true field); **captive-portal auto-open** (DNS-hijack + OS connectivity-check responses → phone pops the map & stays connected) *(3.x stretch)*.
+  - *Boots into service (hands-off):* autostart hotspot + receiver on boot + auto-login (power-on → running, zero clicks); auto-respawn on process death.
+  - *Self-healing (the rolled-in 2.7):* **audio-flow watchdog** (recover from any silent stall — sleep/USB-suspend/RF); **keep-awake assertion** (`SetThreadExecutionState`, never idle-sleep); heartbeat + built-in forensics.
+  - *OS/power hardened:* never sleep/blank, no hibernate, USB selective suspend off, Fast Startup off; Windows Update **frozen**; survives a power-pull → cold-boots to working; **local admin account** (no Microsoft-account/PIN dependency — today's SMB+UAC gremlin designed out).
+  - *Stripped posture:* single-purpose box, nothing else installed, radios off; optional kiosk (boot full-screen into the map, desktop locked).
+  - *Field hardware:* single-USB mobile wiring (UFO202 + Garmin + 12V industrial hub → one cable); RF/ground hardening.
+  - *Ships with:* the `Software & Security Assessment` + `Running It as an Appliance` docs as the 3.0 package.
+  **Note:** the "v2.7 EDIT LIST" entry below is now **3.0 work** (watchdog = Edit A, keep-awake = Edit B); its "hold until the overnight failure is reproduced" gate still applies to the watchdog's exact shape.
+
 **2026-11-28 (pm) — DEPLOYMENT DIRECTION: ship it as a DEDICATED APPLIANCE on a stripped Windows tablet, and serve a phone with NO router. Two new package docs + an active Wi-Fi smoke test in flight.** This session turned toward how the receiver is *deployed* for serious/field use — no change to the shipped v2.6 decode engine.
 
 - **Two new reference PDFs added to the `Claude McNally P25 Receiver v2.6/` folder + committed (LOOSE, not yet in the zip/README — fold into the official package on Jim's go):**
