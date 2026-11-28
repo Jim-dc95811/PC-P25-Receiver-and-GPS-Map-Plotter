@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Software and Security Assessment</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#24323f;
+ font-size:10.6pt;line-height:1.55;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1{font-size:24pt;font-weight:800;color:#16365c;margin:.1em 0 .15em;line-height:1.15}
+.sub{color:#5a6b7b;font-size:12pt;margin:0 0 .3em}
+.by{color:#8595a4;font-size:9.5pt;border-bottom:3px solid #16365c;padding-bottom:1em;margin-bottom:1.4em}
+h2{position:relative;font-size:15pt;font-weight:700;color:#16365c;border-top:1px solid #e1e6ea;
+ padding:.95em 0 0 15px;margin:1.9em 0 .7em}
+h2::before{content:"";position:absolute;left:0;top:1.08em;width:6px;height:1.05em;background:#16365c}
+h3{font-size:11.6pt;font-weight:700;color:#1b4a74;margin:1.25em 0 .35em}
+p,li{margin:.5em 0}
+strong{color:#16365c;font-weight:700}
+em{color:#33475b}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef1f4;color:#294058;
+ padding:.08em .34em;border-radius:3px;font-size:.86em}
+pre{background:#0f2133;color:#dbe6f0;border-radius:6px;padding:.85em 1em;overflow:auto;font-size:8.6pt;line-height:1.45}
+pre code{background:none;color:inherit;padding:0;font-size:inherit}
+ul,ol{padding-left:1.45em;margin:.5em 0}
+li{margin:.32em 0}
+hr{border:0;border-top:1px solid #e1e6ea;margin:1.6em 0}
+table{border-collapse:collapse;margin:1em 0;width:100%;font-size:9.1pt}
+th,td{border:1px solid #d3dae1;padding:.4em .55em;text-align:left;vertical-align:top}
+th{background:#16365c;color:#fff;font-weight:600}
+tr:nth-child(even) td{background:#f5f8fa}
+.callout{border-left:4px solid #1b7a46;background:#f0f8f3;padding:.6em .9em;margin:1em 0;border-radius:0 4px 4px 0}
+.warn{border-left:4px solid #b5862a;background:#fbf6ec;padding:.6em .9em;margin:1em 0;border-radius:0 4px 4px 0}
+.lede{font-size:11pt;color:#33475b}
+.tag{display:inline-block;background:#16365c;color:#fff;font-size:7.5pt;font-weight:700;letter-spacing:.04em;
+ padding:.12em .5em;border-radius:3px;vertical-align:middle;margin-left:.4em}
+.ok{color:#1b7a46;font-weight:700}
+.no{color:#9a3b3b;font-weight:700}
+.rk{display:inline-block;color:#fff;font-size:8pt;font-weight:700;padding:.1em .5em;border-radius:3px;margin-right:.4em}
+.rk.lo{background:#1b7a46}.rk.me{background:#b5862a}.rk.hi{background:#9a3b3b}
+.gloss dt{font-weight:700;color:#16365c;margin-top:.6em}
+.gloss dd{margin:.1em 0 0 1.2em;color:#33475b}
+</style></head><body>
+
+<h1>Software Component Listing &amp; Security Assessment</h1>
+<p class="sub">A deployment review prepared for an IT / information‑security team</p>
+<p class="by">Claude McNally's PC P25 Receiver &amp; GPS Map Plotter &nbsp;·&nbsp; v2.6 &nbsp;·&nbsp; 2026‑11‑28</p>
+
+<p class="lede">This document is written for the IT or security team being asked to approve this software on a managed Windows PC. It lists every component that ships in the package, every third‑party library it installs, exactly what it does on the network and on disk, and an honest assessment of its attack surface and known risks — including the items a reviewer should push back on. It is deliberately specific: ports, bind addresses, file paths, and the one thing it sends outbound (nothing, after a one‑time library install). Nothing here is marketing; a reviewer can verify every claim against the readable source, which ships in full.</p>
+
+<h2>1 · What you are being asked to approve, in one paragraph</h2>
+<p>This is a <strong>receive‑only radio utility.</strong> It reads a two‑way radio's detector audio from a USB sound card and (optionally) a USB GPS, decodes the position and voice data that P25 radios already broadcast over the air, and displays the result as a live map in a web browser on the same PC. To run it, a user needs <strong>Python 3</strong> and <strong>four open‑source Python libraries</strong>, and the program opens <strong>three local network ports</strong> so a browser (and, if the user chooses, a phone on the same Wi‑Fi) can view the map. It installs no drivers, creates no services, writes nothing to the registry, requires no administrator rights, and makes <strong>no outbound network connections</strong> once its libraries are installed. The radio is only ever <em>received</em>; the software cannot and does not transmit.</p>
+
+<h2>2 · Behaviour at a glance</h2>
+<table>
+<tr><th>Question a reviewer asks</th><th>Answer</th></tr>
+<tr><td>Does it make outbound/internet connections at runtime?</td><td><span class="no">No.</span> Zero. No telemetry, no update check, no "phone home." (One‑time library install needs internet — §5.)</td></tr>
+<tr><td>Does it listen on the network?</td><td><span class="ok">Yes</span> — three ports, bound to the LAN, read‑only display of radio data (§6). No remote command/control surface.</td></tr>
+<tr><td>Does it require administrator rights?</td><td><span class="no">No.</span> Runs as the logged‑in user.</td></tr>
+<tr><td>Does it install drivers, services, or scheduled tasks?</td><td><span class="no">No.</span> It is a plain Python program started by a double‑click.</td></tr>
+<tr><td>Does it modify Windows settings or the registry?</td><td><span class="no">No.</span> One optional user‑made audio setting (§5); nothing written programmatically.</td></tr>
+<tr><td>Does it transmit on the radio?</td><td><span class="no">Never.</span> The sound card and GPS are inputs only; there is no transmit path in the code.</td></tr>
+<tr><td>Does it collect or store personal data?</td><td><span class="no">No PII.</span> It handles radio positions and unit IDs that are already broadcast over the air. Local log files only (§7).</td></tr>
+<tr><td>Is the source auditable?</td><td><span class="ok">Fully.</span> Every component is readable Python or a well‑known open‑source library; nothing is compiled or obfuscated.</td></tr>
+</table>
+
+<h2>3 · Component listing — what ships in the package</h2>
+<p>After extraction the package is one folder with a single <code>.bat</code> launcher, PDF references, a <code>Maps</code> folder, a <code>Troubleshooting</code> folder, and a <code>System&nbsp;Files</code> folder holding the program. Every item in <code>System&nbsp;Files</code> is listed below.</p>
+
+<h3>3.1 · Application code (readable Python, written for this product)</h3>
+<table>
+<tr><th>File</th><th>Role</th></tr>
+<tr><td><code>traveler_pc.py</code></td><td>Main program. Captures sound‑card audio, runs the decode, folds in the USB GPS position, and serves the decoded positions as a local NMEA feed on port 10110.</td></tr>
+<tr><td><code>traveler_launch.pyw</code></td><td>The small control window (input selector, Open map, Stop). Starts the other pieces as background processes.</td></tr>
+<tr><td><code>live_core.py</code>, <code>combo_core.py</code></td><td>Streaming engine that turns a continuous audio stream into decoded position/voice bursts.</td></tr>
+<tr><td><code>frontend.py</code>, <code>fsk4_demod.py</code>, <code>framer.py</code>, <code>pdu_blocks.py</code>, <code>bch_nid.py</code></td><td>The signal‑processing chain: symbol recovery, framing, and error correction of the P25 data. Pure math on the audio samples.</td></tr>
+<tr><td><code>fsk4_taps.npy</code></td><td>A small table of fixed filter coefficients (numbers) used by the demodulator. Data, not code.</td></tr>
+<tr><td><code>imbe_decode.py</code>, <code>imbe_tables.py</code>, <code>voice_frames.py</code></td><td>Software voice decoder (IMBE) and its fixed lookup tables. Turns decoded voice frames into audio samples.</td></tr>
+<tr><td><code>voice_ws.py</code></td><td>Serves the decoded voice to the browser's Listen button over a local WebSocket (port 8081).</td></tr>
+<tr><td><code>units_kml.py</code></td><td>The map server (port 8080): serves the map page, the map tiles from your offline map files, and the live unit positions.</td></tr>
+<tr><td><code>map.html</code></td><td>The map web page itself (runs in the browser).</td></tr>
+<tr><td><code>garmin_usb.py</code></td><td>Reads a Garmin USB GPS for the operator's own position (see risk R3). Local hardware read only.</td></tr>
+<tr><td><code>nmea_gps.py</code></td><td>Reads a plain serial‑NMEA USB GPS as an alternative to the Garmin. Local serial read only.</td></tr>
+<tr><td><code>pick_maps.py</code></td><td>A native file‑picker dialog for choosing a map file, launched locally from the control window.</td></tr>
+<tr><td><code>qr_svg.py</code></td><td>Generates the on‑screen QR code (image math only) that a phone scans to open the map. No network use.</td></tr>
+<tr><td><code>Troubleshooting/…/self_check.py</code></td><td>An operator self‑test: checks Python, the libraries, a one‑second audio reading, GPS, and the ports, and prints pass/fail. Read‑only inspection.</td></tr>
+</table>
+
+<h3>3.2 · Bundled third‑party assets (shipped inside the package)</h3>
+<table>
+<tr><th>File</th><th>What it is</th><th>License</th></tr>
+<tr><td><code>leaflet.js</code>, <code>leaflet.css</code></td><td>Leaflet — the open‑source browser map library that draws the map. Served locally to the browser; no CDN, no internet.</td><td>BSD‑2‑Clause</td></tr>
+</table>
+<p>The product's own code is released under the <strong>MIT License</strong> (included as <code>LICENSE</code> in the repository).</p>
+
+<h2>4 · Third‑party dependencies installed at first run</h2>
+<p>On first launch the <code>.bat</code> checks whether four libraries are present and, if not, installs them from the public Python Package Index (PyPI) with <code>pip</code>. These are mainstream, widely‑audited scientific‑Python packages.</p>
+<table>
+<tr><th>Package</th><th>Why it is needed</th><th>Typical license</th></tr>
+<tr><td><code>numpy</code></td><td>Numerical array math — the backbone of the signal processing.</td><td>BSD‑3‑Clause</td></tr>
+<tr><td><code>scipy</code></td><td>Signal‑processing routines (filtering, resampling) used in the demodulator.</td><td>BSD‑3‑Clause</td></tr>
+<tr><td><code>sounddevice</code></td><td>Reads audio samples from the USB sound card (wraps the PortAudio library).</td><td>MIT</td></tr>
+<tr><td><code>pyserial</code></td><td>Reads a serial‑NMEA USB GPS (only used if that kind of GPS is attached).</td><td>BSD‑3‑Clause</td></tr>
+</table>
+<div class="warn"><strong>Reviewer note (see risk R5):</strong> the installer does not pin exact versions — it runs <code>pip install numpy scipy sounddevice pyserial</code>, which pulls the current release of each. If your policy requires pinned, pre‑vetted versions or an internal mirror, install these four packages yourself from your approved source <em>before</em> deploying, and the program will use them as‑is (it never re‑installs once they are present).</div>
+
+<h2>5 · Installation &amp; runtime footprint</h2>
+<ul>
+<li><strong>What the install does:</strong> downloads the four libraries above from PyPI, once. This is the <em>only</em> time the machine needs internet. After that the program runs fully offline.</li>
+<li><strong>Where it writes:</strong> inside its own folder only — a <code>Maps</code> subfolder (if absent), two local log files (<code>decoder_log.txt</code>, <code>map_server_log.txt</code>), and an optional <code>aliases.json</code> (unit nicknames). It does not write outside its own folder.</li>
+<li><strong>What it does <span class="no">not</span> touch:</strong> no administrator elevation, no driver installation, no Windows service or scheduled task, no registry writes, no changes to system or network configuration.</li>
+<li><strong>The one operator setting:</strong> to keep Windows from altering the radio audio, the user ticks <em>"Allow applications to take exclusive control"</em> on the sound card in Windows Sound settings. This is a standard, per‑device audio setting the user applies by hand; the program does not change it.</li>
+</ul>
+
+<h2>6 · Network behaviour — the part to scrutinise</h2>
+<p>At runtime the program opens <strong>three listening TCP ports</strong>, bound to <code>0.0.0.0</code> so that other devices on the <em>local network</em> (e.g. a phone viewing the map) can reach them. All three are read‑only data/display services. The program itself initiates exactly one connection — a <strong>loopback</strong> connection to its own feed on <code>127.0.0.1</code>. There are no connections to any external host, no DNS lookups to the internet, and no update or telemetry traffic of any kind.</p>
+<table>
+<tr><th>Port</th><th>Protocol</th><th>Bind</th><th>Serves</th><th>Direction</th></tr>
+<tr><td><strong>8080</strong></td><td>HTTP</td><td>0.0.0.0 (LAN)</td><td>The map web page, offline map tiles, and live unit positions. Any browser or phone on the LAN can view it.</td><td>Inbound view only</td></tr>
+<tr><td><strong>8081</strong></td><td>WebSocket</td><td>0.0.0.0 (LAN)</td><td>Decoded voice audio for the map's Listen button.</td><td>Inbound listen only</td></tr>
+<tr><td><strong>10110</strong></td><td>TCP (NMEA‑0183)</td><td>0.0.0.0 (LAN)</td><td>The decoded position feed (standard NMEA‑over‑TCP). A mapping app on the LAN can read it.</td><td>Inbound read only</td></tr>
+</table>
+<div class="callout"><strong>The only connection the program makes</strong> is the map server reading the position feed on <code>127.0.0.1:10110</code> — same machine, loopback. Grep‑verifiable: the source contains no HTTP client, no <code>urlopen</code>/<code>requests</code>, no mail, and no socket connection to any non‑loopback address.</div>
+<p><strong>Firewall:</strong> because the ports bind to all interfaces, Windows Firewall will prompt once to allow the Python process on <em>private</em> networks. If map viewing from phones is <em>not</em> wanted, denying that prompt leaves the services reachable only from the PC itself (loopback) — the program still works for the local browser. No inbound firewall exception is needed for single‑PC use.</p>
+
+<h2>7 · Data handling &amp; privacy</h2>
+<ul>
+<li><strong>What it processes:</strong> GPS positions, radio unit IDs, and voice that P25 radios already transmit over the air. The program is a passive receiver of that broadcast — it does not originate or alter it.</li>
+<li><strong>What it stores:</strong> only local files inside its own folder — rolling log files for troubleshooting, and an optional <code>aliases.json</code> mapping a unit ID to a friendly name. An operator's own GPS position (if a USB GPS is attached) is shown on the local map and never leaves the machine.</li>
+<li><strong>What it never does:</strong> no accounts, no sign‑in, no credentials, no cloud storage, no upload, no analytics. Nothing is transmitted off the PC.</li>
+</ul>
+
+<h2>8 · Access control on the local services</h2>
+<p>The design assumption is a trusted local network (a single PC, or a small dedicated/ad‑hoc Wi‑Fi for a crew). Within that assumption:</p>
+<ul>
+<li>The map (8080), voice (8081), and feed (10110) are <strong>unauthenticated to anyone on the same LAN</strong> — by design, so a phone can open the map with no sign‑in. They expose only a read‑only view of the radio data; there is no command or control surface, no file upload, no shell.</li>
+<li>The one <em>write</em> endpoint — <code>/admin/aliases</code>, which sets unit nicknames — is <strong>token‑guarded</strong> (a shared token; default <code>lookout</code>, overridable via an <code>admin_token.txt</code> file). Its worst‑case misuse is changing display labels; it cannot run code or touch files outside the alias list.</li>
+<li>The map‑file picker endpoint (<code>/pick-map</code>) is restricted to <strong>localhost only</strong> — a LAN client cannot trigger a file dialog on the PC.</li>
+<li>Map‑tile and asset serving has a <strong>path‑traversal guard</strong>: names containing separators or <code>..</code> are rejected, and a served file must resolve to the program's own asset folder, or the request returns 404.</li>
+</ul>
+
+<h2>9 · Known risks &amp; attack surface — the honest list</h2>
+<p>Ranked by what a security reviewer should weigh, not by what flatters the software.</p>
+
+<h3><span class="rk me">MED</span>R1 — Unauthenticated LAN services</h3>
+<p>Anyone on the same network segment can view the map, listen to the decoded voice, and read the position feed, with no authentication. This is intentional (zero‑friction phone viewing) but it means the radio picture is visible to every device on that LAN. <strong>Mitigation:</strong> run the PC on an isolated or dedicated network (a crew Wi‑Fi, an ad‑hoc segment, or a VLAN), not a general corporate LAN; or deny the Windows Firewall prompt to keep the services loopback‑only on a single PC. The exposure is read‑only and limited to radio data that is itself broadcast over the air.</p>
+
+<h3><span class="rk me">MED</span>R5 — Dependencies installed unpinned from PyPI</h3>
+<p>The first‑run installer pulls the current release of four public packages without version pinning or hash checking, over the internet. This is a standard supply‑chain consideration for any pip‑based tool. <strong>Mitigation:</strong> pre‑install the four vetted packages from your approved internal mirror or pinned wheels before deployment; the program never re‑installs once they are present, so it then runs with exactly the versions you approved and needs no further internet.</p>
+
+<h3><span class="rk lo">LOW</span>R2 — Weak default on the alias write endpoint</h3>
+<p>The nickname endpoint ships with a shared default token. <strong>Mitigation:</strong> set a private token in <code>admin_token.txt</code>. Even unmitigated, the only capability exposed is renaming on‑screen unit labels — no code execution, no file access.</p>
+
+<h3><span class="rk lo">LOW</span>R3 — Antivirus / Defender false positive on the GPS reader</h3>
+<p>The optional Garmin‑USB reader (<code>garmin_usb.py</code>) talks to the GPS through Windows' own kernel driver using raw device I/O via <code>ctypes</code>. That low‑level USB access, in unsigned Python, is a pattern some antivirus machine‑learning models flag by reputation (e.g. a generic "<code>Wacatac</code>"‑style heuristic) even though it is benign and fully readable. It is <strong>not</strong> malware and does nothing to the device but read position. <strong>Mitigation:</strong> review the short source, allowlist by file hash, or submit it as a false positive. Users who attach a serial‑NMEA GPS instead do not exercise this code at all.</p>
+
+<h3><span class="rk lo">LOW</span>R4 — One‑time internet exposure at install</h3>
+<p>The only moment the machine reaches the internet is the first‑run <code>pip</code> install. <strong>Mitigation:</strong> perform the install on a staging machine or from an internal mirror (see R5); thereafter the deployed PC can run on an air‑gapped or offline network indefinitely.</p>
+
+<h3><span class="rk lo">LOW</span>R6 — Local hardware access (audio + USB)</h3>
+<p>The program reads a sound card and a USB GPS. These are ordinary local‑hardware reads with no network implication; listed only for completeness.</p>
+
+<div class="callout"><strong>Not a risk — stated for the record:</strong> the software is <strong>receive‑only</strong>. There is no code path that transmits on the radio or keys a transmitter; the sound card and GPS are inputs. It cannot interfere with radio traffic.</div>
+
+<h2>10 · Recommendation checklist for approval</h2>
+<ol>
+<li>Pre‑install <code>numpy</code>, <code>scipy</code>, <code>sounddevice</code>, <code>pyserial</code> from your approved source / internal mirror (addresses R4, R5); the tool then needs no internet.</li>
+<li>Run the PC on an isolated or dedicated network segment, or deny the firewall prompt for single‑PC use (addresses R1).</li>
+<li>Set a private token in <code>admin_token.txt</code> (addresses R2).</li>
+<li>If endpoint protection flags the Garmin reader, review and allowlist it by hash, or use a serial‑NMEA GPS instead (addresses R3).</li>
+<li>No administrator rights, driver installs, services, or registry changes are required or performed — approve it as a standard‑user application.</li>
+</ol>
+<p>The complete source ships with the package and is readable end to end; every claim in this document can be verified against it.</p>
+
+<hr>
+<p style="color:#8595a4;font-size:9pt">Claude McNally's PC P25 Receiver &amp; GPS Map Plotter — receive‑only, offline, open source (MIT). This assessment describes package version 2.6.</p>
+
+</body></html>
