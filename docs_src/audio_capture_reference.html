@@ -135,10 +135,39 @@ stream = sd.InputStream(device=dev, channels=1, samplerate=48000,
 <li><strong>The volume‑slider test (definitive).</strong> With the receiver running, set the Windows microphone Level to 100%. In <em>shared</em> mode this drives the hiss into clipping and the decode stalls; in <em>exclusive</em> mode it has <strong>no effect at all</strong>, because the slider is out of the path. Confirmed on the bench: at Level 100 the fleet kept plotting without a hiccup.</li>
 </ul>
 
-<h2>9 · The one‑click self‑check</h2>
+<h2>9 · Self‑healing capture — surviving a USB drop</h2>
+<p>Exclusive mode owns the raw ADC stream; it does not make the <em>USB bus</em> reliable. A bus‑powered USB sound card can momentarily re‑enumerate — a transient on the bus, a controller glitch, a power blip — and come back a heartbeat later, often at a different device index. This happens even on a good <strong>powered</strong> hub; it is a property of USB, not of the power budget. In the field it showed up as the decode running cleanly, then cutting out mid‑session and staying dead until a restart.</p>
+<p>The log told the story: every stream‑open attempt returned <span class="tag">PaErrorCode −9996</span> ("Invalid device"), over and over, in both exclusive and shared mode.</p>
+
+<h3>9.1 · Why a simple "reopen on error" loops forever</h3>
+<p>The decoder already retried on a stream error and re‑queried the device list — yet it never recovered. The reason is a fundamental PortAudio behaviour, confirmed in PortAudio's own tracker by its maintainer: <strong>the device list is built once, during <code>Pa_Initialize()</code>, and is never updated afterward.</strong> When the card re‑enumerates, the old index becomes invalid (−9996) <em>and a fresh <code>query_devices()</code> returns the same stale list</em> — so reopening, by any index, keeps hitting the ghost of the device that left. The released library has no "rescan" call (the proposed <code>Pa_RescanDevices()</code> was never merged). The only supported way to refresh the list is to shut PortAudio down and start it again: <code>Pa_Terminate()</code> then <code>Pa_Initialize()</code> — in <code>sounddevice</code>, <code>sd._terminate()</code> then <code>sd._initialize()</code>.</p>
+
+<h3>9.2 · The fix — re‑scan, then re‑find the card by name</h3>
+<p>The capture loop now heals itself from two distinct failures, and the decoder, map server and position feed all stay up throughout:</p>
+<ul>
+<li><strong>Stream error (the −9996 re‑enumeration).</strong> On any open/stream exception, the loop re‑initializes PortAudio to force a fresh scan of the USB bus, then re‑finds the card <em>by name</em> (not the stale index) and reopens. A re‑enumeration blip becomes a self‑heal of a few seconds rather than a dead box.</li>
+<li><strong>Silent stream (alive but delivering nothing).</strong> A stall can leave the stream object open while callbacks stop — no error is ever raised. A <strong>watchdog</strong> covers this: healthy capture delivers blocks constantly (the open‑squelch hiss never stops), so every callback stamps a timestamp, and if no audio arrives for twelve seconds the loop closes and reopens the stream. This also catches the "alive but silent after a sleep/suspend" case.</li>
+</ul>
+<pre><code>rescan = False
+while running:
+    if rescan:
+        sd._terminate(); sd._initialize()        # force a fresh device scan
+        dev, name = find_card_by_name(...)        # re-find; the index may have moved
+        rescan = False
+    try:
+        with open_capture(dev) as stream:         # EXCLUSIVE, with shared fallback
+            while running:
+                sleep(0.25)
+                if now - last_audio > 12:          # silent-stream watchdog
+                    rescan = True; break
+    except Exception:
+        rescan = True; sleep(3)                    # -9996 etc. -> re-scan + reopen</code></pre>
+<p>The receiver prints <code>.. audio self‑healing: on</code> at startup, and on a drop logs <code>sound card lost … re‑scanning</code> → <code>re‑scanned; input: …</code> → back to decoding. The durable lesson: on Windows a bus‑powered capture device <em>will</em> blip; the capture layer must assume it and re‑initialize PortAudio to recover, because retrying against the cached list cannot.</p>
+
+<h2>10 · The one‑click self‑check</h2>
 <p>The package ships a <code>Troubleshooting/</code> folder with a one‑click self‑check that inspects the whole chain and prints <em>PASS / WARN / FAIL</em> per piece: Python, the package files, the required libraries, internet reach (only needed for the one‑time install, with an offer to fetch missing libraries), the decode engine import, a one‑second live audio reading (silent → cable; clipping → too hot; ~55–65% peak → the open‑squelch hiss, good — and it reports whether it got <strong>EXCLUSIVE</strong> or shared, and why), the GPS, and the network ports. It uses the same WASAPI‑instance selection described here, so it is also a quick way to confirm the card can do exclusive before the receiver is even started.</p>
 
-<h2>10 · Glossary</h2>
+<h2>11 · Glossary</h2>
 <dl class="gloss">
 <dt>ADC (analog‑to‑digital converter)</dt><dd>The chip in the sound card that turns the radio's analog baseband into 16‑bit numbers. Exclusive mode delivers these untouched.</dd>
 <dt>WASAPI</dt><dd>Windows Audio Session API — the modern Windows audio interface. Has two modes: <em>shared</em> (through the mixer) and <em>exclusive</em> (direct to hardware).</dd>
@@ -149,7 +178,8 @@ stream = sd.InputStream(device=dev, channels=1, samplerate=48000,
 <dt>blocksize</dt><dd>How many audio frames per callback. In exclusive mode it must align to the hardware period; passing 0 lets WASAPI choose a valid size.</dd>
 <dt>BER (bit error rate)</dt><dd>The fraction of decoded symbols that are wrong. Set by RF signal‑to‑noise, not by audio level — until the level clips.</dd>
 <dt>FM quieting</dt><dd>The effect that makes a received signal <em>reduce</em> the FM receiver's noise; it is why a C4FM packet reads <em>lower</em> than the between‑transmission hiss (~3:1).</dd>
-<dt>−9984 / −9998</dt><dd>PortAudio errors seen here: −9984 = WASAPI settings on a non‑WASAPI device; −9998 = a channel count the device doesn't support in exclusive mode.</dd>
+<dt>−9984 / −9996 / −9998</dt><dd>PortAudio errors seen here: −9984 = WASAPI settings on a non‑WASAPI device; −9996 = invalid device (the index went stale after a USB re‑enumeration — see §9); −9998 = a channel count the device doesn't support in exclusive mode.</dd>
+<dt>Pa_Initialize / Pa_Terminate</dt><dd>PortAudio's start/stop calls. The device list is fixed at <em>initialize</em>; the only released way to pick up a hot‑plugged or re‑enumerated device is terminate‑then‑initialize (§9).</dd>
 </dl>
 
 <hr>
