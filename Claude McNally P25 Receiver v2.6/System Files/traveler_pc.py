@@ -344,9 +344,12 @@ def run_live(server, vws=None):
     qmax = max(64, int(QUEUE_BACKLOG_S * rate / 480))   # WASAPI exclusive hands small (~10 ms) blocks
     q = queue.Queue(maxsize=qmax)
     drops = {"n": 0}
+    last_audio = {"t": time.time()}   # refreshed every callback; the watchdog reads it
+    AUDIO_STALL_S = 12.0              # healthy capture delivers blocks constantly (open-squelch hiss)
     def cb(indata, frames, tinfo, status):
         # realtime audio callback: never block. Exclusive mode delivers native int16;
         # normalize to float [-1,1]. On a full queue, drop the oldest block.
+        last_audio["t"] = time.time()   # proof the stream is alive (silent-stream watchdog)
         mono = indata[:, 0]
         if mono.dtype == np.int16:
             mono = mono.astype(np.float32) * (1.0 / 32768.0)
@@ -364,7 +367,8 @@ def run_live(server, vws=None):
     print("Claude McNally's P25 Receiver (OTA decode) v%s" % VERSION)
     print("listening on: %s  (%d Hz mono)" % (name, rate))
     print("log: %s" % os.path.abspath(logpath))
-    print("waiting for GPS bursts ... (Ctrl+C to stop)\n")
+    print("waiting for GPS bursts ... (Ctrl+C to stop)")
+    print("   .. audio self-healing: on (USB re-scan + silent-stream watchdog)\n")
 
     stop = threading.Event()
     def worker():
@@ -409,25 +413,45 @@ def run_live(server, vws=None):
                            dtype="float32", callback=cb)
         return s, "shared"
 
-    # Capture WITH disconnect recovery: if the USB card is yanked or the stream errors,
-    # report it and keep retrying to reopen -- decoder, map and feed all stay up.
+    # Capture WITH self-healing recovery. Two failure modes are handled so a USB blip
+    # never takes the box down:
+    #  (a) the stream ERRORS (card yanked / re-enumerated -> -9996). PortAudio builds its
+    #      device list once at init, so a re-enumerated USB card stays invalid (and a
+    #      re-query returns the same stale list) until PortAudio is re-initialized. We do
+    #      sd._terminate()+_initialize() to force a fresh bus scan, then re-find the card by
+    #      name. (Without the re-init the stream just reopened against the stale list and
+    #      looped on -9996 forever.)
+    #  (b) the stream goes SILENT (open but no callback for AUDIO_STALL_S). Healthy capture
+    #      delivers blocks constantly (open-squelch hiss), so a gap means a dead stream --
+    #      close and reopen. Decoder, map and feed all stay up throughout.
+    rescan = False
     try:
         while not stop.is_set():
+            if rescan:
+                try: sd._terminate(); sd._initialize()   # re-scan the bus (device list is cached at init)
+                except Exception: pass
+                nd = _auto_device(sd, None) or _auto_device(sd, forced)
+                if nd is not None:
+                    dev, name = nd
+                    print("   .. re-scanned; input: %s" % name)
+                rescan = False
             try:
                 stream, capmode = _open_capture()
+                last_audio["t"] = time.time()
                 with stream:
                     print("   .. audio capture: %s mode" % capmode)
                     while not stop.is_set():
                         time.sleep(0.25)
+                        if time.time() - last_audio["t"] > AUDIO_STALL_S:
+                            print("   .. audio stream went silent (%ds); reopening ..." % int(AUDIO_STALL_S))
+                            rescan = True
+                            break
             except KeyboardInterrupt:
                 raise
             except Exception as e:
-                print("   .. sound card lost or unreadable (%s); retrying in 3s ..." % e)
+                print("   .. sound card lost or unreadable (%s); re-scanning in 3s ..." % e)
+                rescan = True
                 time.sleep(3.0)
-                nd = _auto_device(sd, forced)   # the card may re-enumerate at a new index
-                if nd is not None and nd[0] != dev:
-                    dev, name = nd
-                    print("   .. found the input again: %s" % name)
     except KeyboardInterrupt:
         print("\nstopping ...")
     finally:
