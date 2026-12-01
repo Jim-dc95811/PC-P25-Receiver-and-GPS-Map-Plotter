@@ -106,13 +106,13 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
     <div class="eyebrow"><span class="dot"></span> Proven live · off the air · receive-only</div>
     <figure class="hero-shot">
       <img src="images/live_z20.jpg" alt="The live receiver in action — Listening active, a 'Jax 25 speaking' current-speaker panel, that unit ringed on the map, three units on Z20 offline satellite imagery.">
-      <figcaption>Live, off the air — the unit that&rsquo;s talking is named and lit on your own Z20 imagery, its voice playing right in the browser.</figcaption>
+      <figcaption>Live, off the air — every unit plotted by its own radio ID on your Z20 imagery, with the fleet&rsquo;s voice decoded and played right on the box.</figcaption>
     </figure>
     <h1><span class="cm">Claude McNally&rsquo;s</span>PC P25 Receiver &amp; GPS Map Plotter</h1>
     <p class="lede">Hear your P25 fleet and see where every unit is — pulled straight out of the air by a plain PC and a sound card, plotted on <b style="color:var(--ink)">your own offline map</b>. No SDR, no base station, no internet, no cloud.</p>
     <div class="cta">
-      <a class="btn primary" href="https://drive.google.com/drive/folders/1fVdPJrd___i4aROW7w6KSEqq2H7xG2Ni">⬇ Download v2.6</a>
-      <a class="btn ghost" href="https://drive.google.com/file/d/1Ioet8BsxccvMvVTAj7Rnzc87FhQnF72j/view">📖 User guide</a>
+      <a class="btn primary" href="https://drive.google.com/drive/folders/1fVdPJrd___i4aROW7w6KSEqq2H7xG2Ni">⬇ Download v3.25</a>
+      <a class="btn ghost" href="https://drive.google.com/file/d/1EexwsVaFBDVPRY9l2j3zl7bXCxX6WwfE/view">📖 User guide</a>
       <a class="btn ghost" href="https://github.com/Jim-dc95811/PC-P25-Receiver-and-GPS-Map-Plotter">◆ Source on GitHub</a>
     </div>
     <div class="tags">
@@ -135,7 +135,7 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <h2 style="font-size:clamp(20px,3vw,26px)">Have a P25 radio and want the full setup? Don't go it alone.</h2>
       <p class="sub">Hand this guide to your AI assistant and it walks you through the whole build — the radio tap, install, maps, going live — no GitHub or Python expertise needed. Expert help from the very first step.</p>
     </div>
-    <a class="btn primary" href="https://drive.google.com/file/d/1GAjMEknTpAf4fXQocwVgQSWsoPgpg6es/view">🤖 The AI build guide</a>
+    <a class="btn primary" href="https://drive.google.com/file/d/1YT6oAmqttTZN5i7NeQIPxyiLvFIsVHPc/view">🤖 The AI build guide</a>
   </div>
 </section>
 
@@ -143,7 +143,7 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker">What it does</div>
     <h2>One sound card. The whole fleet, located and heard.</h2>
-    <p class="sub">Every P25 radio already transmits its own position in a standardized, open format — and its voice alongside it. This receiver reads both off the radio&rsquo;s detector audio and fuses them by the radio&rsquo;s own ID, so the unit you hear is the dot that lights up.</p>
+    <p class="sub">Every P25 radio already transmits its own position in a standardized, open format — and its voice alongside it. This box reads both off the radio&rsquo;s detector audio: the positions become a live map it streams to every phone, tablet and laptop on the Wi‑Fi, while the voice is decoded and played right on the box — tied together by the radio&rsquo;s own ID.</p>
     <div class="cards">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
@@ -153,7 +153,7 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
         <h3>Hear the fleet</h3>
-        <p>A pure-software vocoder decodes the voice — no dongle, no SDR. Tap <b style="color:var(--ink)">Listen</b> and <b style="color:var(--ink)">Current Speaker</b> lights the talking unit on the map.</p>
+        <p>dsd-fme — a mature open-source P25 decoder — plays the fleet&rsquo;s voice right on the box and names who&rsquo;s talking. No dongle, no SDR.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3b23c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg></div>
@@ -168,9 +168,9 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker">How it all connects</div>
     <h2>The whole system in one picture</h2>
-    <p class="sub">One program at the center — pulling from the radio, sound card and GPS, and spraying a live map and voice to every device on the Wi‑Fi at once. Not a line you follow end to end; a living hub.</p>
+    <p class="sub">One audio feed, split two ways: a splitter shares the sound card to everything at once — dsd-fme plays the voice right on the box, while the receiver turns the same feed into a live map it streams to every phone, tablet and laptop on the Wi‑Fi.</p>
     <figure class="hero-shot" style="margin:26px 0 0">
-      <img src="images/system_diagram.png" alt="System diagram: the radio feeds a USB sound card and a GPS feeds the PC; one program (the decoder, the map server on port 8080 and the audio server on port 8081) turns them into a live map and voice that stream over Wi-Fi to phone, tablet and laptop at the same time.">
+      <img src="images/system_diagram.png" alt="System diagram: the radio's detector audio goes into a USB sound card; a splitter owns the card and shares identical audio on 127.0.0.1:7355; dsd-fme reads it and plays the fleet's voice on the box, while the receiver reads the same feed, folds in a USB GPS, and serves a live map on port 8080 to phone, tablet and laptop over Wi-Fi. Nothing leaves the PC.">
     </figure>
   </div>
 </section>
@@ -234,12 +234,12 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <div class="flow">
         <span class="chip">Radio detector audio</span><span class="arr">→</span>
         <span class="chip">USB sound card</span><span class="arr">→</span>
-        <span class="chip">Software decode</span><span class="arr">→</span>
-        <span class="chip">Offline map + voice</span>
+        <span class="chip">Split two ways</span><span class="arr">→</span>
+        <span class="chip">Live map + voice on the box</span>
       </div>
-      <p>An FM radio already demodulates the RF to a flat four-level baseband at its detector output — the hard radio work is done. This receiver takes that off a sound card and decodes the standardized P25 <b style="color:var(--ink)">Tier-1 location data</b> in software: symbol recovery, framing, and error correction, down to the position and the transmitting radio&rsquo;s individual ID. The same frames carry <b style="color:var(--ink)">voice</b>, decoded by a pure-software IMBE vocoder, with the link-control ID naming the current speaker. No SDR, no re-demodulation, no infrastructure.</p>
+      <p>An FM radio already demodulates the RF to a flat four-level baseband at its detector output — the hard radio work is done. A splitter takes that off the sound card and shares it to two programs at once. The receiver decodes the standardized P25 <b style="color:var(--ink)">Tier-1 location data</b> in software — symbol recovery, framing, and error correction, down to the position and the transmitting radio&rsquo;s individual ID — and serves it as a live map. The same audio carries <b style="color:var(--ink)">voice</b>, which dsd-fme — a mature open-source P25 decoder — plays on the box, naming the current speaker from the link-control ID. No SDR, no re-demodulation, no infrastructure.</p>
     </div>
-    <p class="sub" style="margin-top:22px">Want the whole chain in full detail? The <b style="color:var(--ink)">technical specifications</b> set out every stage — symbol recovery, framing, error correction, the vocoder, and sensitivity — down to the exact constant and bit-layout, for engineers and AIs.</p>
+    <p class="sub" style="margin-top:22px">Want the whole chain in full detail? The <b style="color:var(--ink)">technical specifications</b> set out every stage — symbol recovery, framing, error correction, and sensitivity — down to the exact constant and bit-layout, for engineers and AIs.</p>
     <p style="margin-top:14px"><a class="btn ghost" href="https://drive.google.com/file/d/1ti8PrJOqAL_1Uf1vo2SAfIl8FFc20zIT/view">📐 Technical specifications (PDF)</a></p>
   </div>
 </section>
@@ -250,8 +250,8 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
     <h2>Proven live, hardened for the field</h2>
     <ul class="status" style="margin-top:22px">
       <li class="k">Tier-1 GPS decode off the air, the offline map plotter, and your own position — all on a normal PC.</li>
-      <li class="k">Full voice decode with the current speaker identified and lit on the map, nothing installed on the viewer.</li>
-      <li class="k">Voice is quality-gated so marginal signals never play as garbage; the whole key-up is reconstructed and played clean.</li>
+      <li class="k">Full fleet voice played on the box by dsd-fme, with the current speaker named — no dongle, no SDR.</li>
+      <li class="k">The map streams to every phone, tablet and laptop on the Wi‑Fi at once — no app, nothing installed on the viewer.</li>
       <li class="k">Field-hardened: a bad burst can&rsquo;t stall the decoder, a yanked sound card recovers on its own, memory stays flat over long runs.</li>
     </ul>
   </div>
