@@ -170,7 +170,7 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
     <h2>The whole system in one picture</h2>
     <p class="sub">One audio feed, split two ways: a splitter shares the sound card to everything at once — dsd-fme plays the voice right on the box, while the receiver turns the same feed into a live map it streams to every phone, tablet and laptop on the Wi‑Fi.</p>
     <figure class="hero-shot" style="margin:26px 0 0">
-      <img src="images/system_diagram.png" alt="System diagram: the radio's detector audio goes into a USB sound card; a splitter owns the card and shares identical audio on 127.0.0.1:7355; dsd-fme reads it and plays the fleet's voice on the box, while the receiver reads the same feed, folds in a USB GPS, and serves a live map on port 8080 to phone, tablet and laptop over Wi-Fi. Nothing leaves the PC.">
+      <img src="images/system_diagram.png" alt="System diagram: the radio's detector audio goes into a USB sound card; a splitter owns the card and shares identical audio on 127.0.0.1:7355; dsd-fme reads it and plays the fleet's voice on the box, while the receiver reads the same feed, folds in a USB GPS, and serves a live map on port 8080 to phone, tablet and laptop over Wi-Fi. The voice is also captured by a WASAPI loopback and streamed by a voice server on port 8081, so every device gets live map, pin and voice. An optional Starlink on the router's WAN can give the units internet and let the map be screen-shared on Teams. The box itself stays fully offline.">
     </figure>
   </div>
 </section>
