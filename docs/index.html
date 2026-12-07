@@ -3,99 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PC P25 Receiver &amp; GPS Map Plotter</title>
-<meta name="description" content="Hear your P25 fleet and see where every unit is — off the air, on a plain PC. Free, offline, receive-only.">
+<title>PC P25 Appliance</title>
+<meta name="description" content="A dedicated box that boots straight into a live P25 fleet map — hear every unit, see where they are, drop a destination from dispatch. Off the air, fully offline, receive-only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#0a0f16; --bg2:#0e1622; --panel:#121d2b; --line:#1e2d40;
-  --ink:#e8f0f9; --mut:#9fb3c8; --dim:#6b7f95;
-  --cyan:#49c7ff; --cyan2:#7fd1ff; --green:#39d98a; --gold:#e3b23c; --red:#ef6a56;
+  --bg:#080d14; --bg2:#0d1420; --panel:#111c2a; --panel2:#0f1a28; --line:#1d2c3f;
+  --ink:#e9f1fa; --mut:#9fb3c8; --dim:#677c92;
+  --cyan:#49c7ff; --cyan2:#7fd1ff; --green:#39d98a; --teal:#2bb6c4; --gold:#e6b43c; --red:#ef6a56;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.6;
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.62;
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{width:100%;max-width:1040px;margin:0 auto;
+.wrap{width:100%;max-width:1060px;margin:0 auto;
   padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 h1,h2,h3,.brand{font-family:Poppins,sans-serif;text-wrap:balance}
 a{color:var(--cyan2);text-decoration:none}
 a:hover{color:#fff}
+img{max-width:100%}
 
-/* hero */
-header{position:relative;padding-block:28px 48px;
-  background:radial-gradient(130% 90% at 50% -10%,#15314a 0%,var(--bg) 62%);border-bottom:1px solid var(--line)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:2px;text-transform:uppercase;
-  color:var(--gold);font-weight:600;border:1px solid #3a3320;background:rgba(227,178,60,.08);
-  padding:5px 12px;border-radius:30px;margin-bottom:20px}
-.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-h1{font-size:clamp(26px,5vw,46px);font-weight:800;letter-spacing:-.5px;line-height:1.08}
-h1 .cm{color:var(--cyan2);display:block;font-size:.5em;font-weight:700;letter-spacing:.5px;margin-bottom:8px;color:var(--dim)}
-.lede{color:var(--mut);font-size:clamp(16px,2.4vw,20px);max-width:640px;margin-top:18px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+/* buttons */
 .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-family:Poppins,sans-serif;font-size:15px;
-  padding:13px 22px;border-radius:11px;border:1px solid transparent;transition:transform .12s ease,background .12s ease}
+  padding:13px 22px;border-radius:11px;border:1px solid transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:linear-gradient(180deg,#2aa8e8,#1b86c4);color:#04131f;border-color:#39b0ec}
 .btn.primary:hover{background:linear-gradient(180deg,#3fb6f2,#1f91d2);color:#021018}
+.btn.gold{background:linear-gradient(180deg,#eebb46,#cf972a);color:#1b1304;border-color:#f0c457}
+.btn.gold:hover{background:linear-gradient(180deg,#f3c655,#d8a033)}
 .btn.ghost{background:#13202f;color:var(--cyan2);border-color:var(--line)}
 .btn.ghost:hover{border-color:#2f4a66;color:#fff}
-.tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:13.5px;font-weight:500}
+.btn.sm{font-size:13.5px;padding:10px 16px}
+
+/* hero */
+header{position:relative;padding-block:30px 52px;
+  background:radial-gradient(135% 95% at 50% -12%,#163450 0%,var(--bg) 60%);border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;border:1px solid #3a3320;background:rgba(230,180,60,.08);
+  padding:5px 13px;border-radius:30px;margin-bottom:22px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+h1{font-size:clamp(27px,5.2vw,48px);font-weight:800;letter-spacing:-.6px;line-height:1.06}
+h1 .cm{color:var(--dim);display:block;font-size:.42em;font-weight:700;letter-spacing:.4px;margin-bottom:9px}
+.lede{color:var(--mut);font-size:clamp(16px,2.4vw,20px);max-width:660px;margin-top:20px}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.tags{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--dim);font-size:13.5px;font-weight:500}
 .tags b{color:var(--mut);font-weight:600}
 
-.hero-shot{margin:22px 0 26px}
-.hero-shot img{width:100%;display:block;border-radius:14px;border:1px solid #2b4a68;box-shadow:0 26px 64px rgba(0,0,0,.55)}
-.hero-shot figcaption{color:var(--mut);font-size:14px;text-align:center;margin-top:12px}
-.hero-shot figcaption b{color:var(--cyan2);font-weight:600}
-section{padding-block:56px;border-bottom:1px solid var(--line)}
-.kicker{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:10px}
-h2{font-size:clamp(23px,3.6vw,32px);font-weight:700;letter-spacing:-.3px}
-.sub{color:var(--mut);margin-top:10px;max-width:680px}
+.shot{margin:24px 0 0}
+.shot img{width:100%;display:block;border-radius:14px;border:1px solid #2b4a68;box-shadow:0 26px 64px rgba(0,0,0,.55)}
+.shot figcaption{color:var(--mut);font-size:13.5px;text-align:center;margin-top:12px}
+.shot figcaption b{color:var(--cyan2);font-weight:600}
+
+section{padding-block:58px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12.5px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:11px}
+h2{font-size:clamp(23px,3.6vw,33px);font-weight:700;letter-spacing:-.3px}
+.sub{color:var(--mut);margin-top:11px;max-width:700px}
+.sub b{color:var(--ink);font-weight:600}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px}
-.card .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px;
+.card .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:15px;
   background:#0e1a27;border:1px solid #22384f}
 .card h3{font-size:17px;font-weight:700;margin-bottom:7px}
 .card p{color:var(--mut);font-size:14.5px}
-.card .ic svg{width:22px;height:22px}
+.card .ic svg{width:23px;height:23px}
 
-.plug{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.row{display:flex;gap:14px;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
-.row .n{flex:0 0 auto;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;align-items:start}
+.panelbox{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.panelbox h3{font-size:16px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+.panelbox p{color:var(--mut);font-size:14px}
+.pill{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;
   font-family:Poppins;background:#10202e;color:var(--cyan2);border:1px solid #22384f;font-size:14px}
-.row h3{font-size:15.5px;font-weight:700}
-.row p{color:var(--mut);font-size:13.5px;margin-top:2px}
-.ro{color:var(--gold);font-weight:600}
 
-.maps{background:linear-gradient(180deg,#101d2b,#0c1622);border:1px solid #23384f;border-radius:16px;
-  padding:28px;margin-top:26px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-.maps .txt{flex:1;min-width:260px}
-.maps h3{font-size:19px;font-weight:700;margin-bottom:8px}
-.maps p{color:var(--mut);font-size:15px}
-.maps ul{color:var(--mut);font-size:14px;margin:12px 0 0 18px}
-.maps li{margin:4px 0}
-
-.how{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px 26px}
-.how p{color:var(--mut);font-size:15.5px}
-.how .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;font-family:Poppins;font-weight:600;font-size:13.5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:4px 0 0;font-family:Poppins;font-weight:600;font-size:13px}
 .chip{background:#0e1a27;border:1px solid #243a52;color:var(--cyan2);padding:7px 13px;border-radius:9px}
 .arr{color:var(--dim)}
 
-.status li{list-style:none;color:var(--mut);font-size:15px;margin:10px 0;padding-left:28px;position:relative}
-.status li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;
-  background:rgba(57,217,138,.15);border:1px solid var(--green)}
-.status li.k::after{content:"";position:absolute;left:4px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.band{background:linear-gradient(180deg,#101d2b,#0b1420)}
+.band2{background:radial-gradient(135% 105% at 50% -20%,#163450 0%,#0b1420 72%)}
 
-footer{padding-block:40px 60px;color:var(--dim);font-size:13.5px}
-footer .sig{color:var(--gold);font-style:italic;font-family:Poppins}
-footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.maps{background:linear-gradient(180deg,#101d2b,#0c1622);border:1px solid #23384f;border-radius:16px;
+  padding:26px;margin-top:26px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.maps .txt{flex:1;min-width:260px}
+.maps h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.maps p{color:var(--mut);font-size:14.5px}
+.maps ul{color:var(--mut);font-size:14px;margin:12px 0 0 18px}
+.maps li{margin:4px 0}
+.maps .btns{display:flex;flex-direction:column;gap:11px;min-width:210px}
 
-@media(max-width:760px){
-  .cards{grid-template-columns:1fr}
-  .plug{grid-template-columns:1fr}
+.status li{list-style:none;color:var(--mut);font-size:15px;margin:11px 0;padding-left:30px;position:relative}
+.status li::before{content:"";position:absolute;left:0;top:7px;width:15px;height:15px;border-radius:50%;
+  background:rgba(57,217,138,.16);border:1px solid var(--green)}
+.status li::after{content:"";position:absolute;left:4.5px;top:11.5px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+
+.docgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.doc{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .12s ease,transform .12s ease}
+.doc:hover{border-color:#30506e;transform:translateY(-2px)}
+.doc .t{font-family:Poppins;font-weight:700;font-size:15.5px;color:var(--ink);margin-bottom:4px}
+.doc .d{color:var(--mut);font-size:13.5px}
+.doc .go{color:var(--cyan2);font-size:13px;font-weight:600;margin-top:9px;display:inline-block}
+
+footer{padding-block:42px 64px;color:var(--dim);font-size:13.5px}
+footer .sig{color:var(--gold);font-style:italic;font-family:Poppins;font-size:15px}
+footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.fine{margin-top:14px;color:#4f6075;font-size:12px}
+
+@media(max-width:820px){
+  .cards,.docgrid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -103,117 +122,173 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
 
 <header>
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span> Proven live · off the air · receive-only</div>
-    <figure class="hero-shot">
-      <img src="images/live_z20.jpg" alt="The live receiver in action — Listening active, a 'Jax 25 speaking' current-speaker panel, that unit ringed on the map, three units on Z20 offline satellite imagery.">
-      <figcaption>Live, off the air — every unit plotted by its own radio ID on your Z20 imagery, with the fleet&rsquo;s voice decoded and played right on the box.</figcaption>
-    </figure>
-    <h1><span class="cm">Claude McNally&rsquo;s</span>PC P25 Receiver &amp; GPS Map Plotter</h1>
-    <p class="lede">Hear your P25 fleet and see where every unit is — pulled straight out of the air by a plain PC and a sound card, plotted on <b style="color:var(--ink)">your own offline map</b>. No SDR, no base station, no internet, no cloud.</p>
+    <div class="eyebrow"><span class="dot"></span> Proven live · boots into service · receive-only</div>
+    <h1><span class="cm">Claude McNally&rsquo;s PC P25 Receiver &amp; GPS Map Plotter</span>The PC&nbsp;P25 Appliance</h1>
+    <p class="lede">A dedicated box that <b>boots straight into a live map of your P25 fleet</b> — every radio plotted by its own ID, your position beside them, the fleet&rsquo;s voice played right on the box. Power it on and walk away. It serves that live map to every phone, tablet and laptop on the Wi&#8209;Fi, <b>fully offline</b> — no SDR, no base station, no internet, no cloud.</p>
     <div class="cta">
-      <a class="btn primary" href="https://drive.google.com/drive/folders/1aKmmkvgdi39wM4HU4iPOOrBPWfAig0Gu">⬇ Download v4.0</a>
-      <a class="btn ghost" href="https://drive.google.com/file/d/1paXs3gVsjuHTsceleU2VWG6M46hR4zsE/view">📖 User guide</a>
-      <a class="btn ghost" href="https://github.com/Jim-dc95811/PC-P25-Receiver-and-GPS-Map-Plotter">◆ Source on GitHub</a>
+      <a class="btn gold" href="https://drive.google.com/drive/folders/1aKmmkvgdi39wM4HU4iPOOrBPWfAig0Gu">⬇ Download v4.0</a>
+      <a class="btn ghost" href="https://drive.google.com/file/d/1-9wT3fk5iqc7UJCKe_WNLjwP-j6LiyVZ/view">🧭 Install guide</a>
+      <a class="btn ghost" href="https://drive.google.com/file/d/1paXs3gVsjuHTsceleU2VWG6M46hR4zsE/view">📖 User manual</a>
     </div>
+    <figure class="shot">
+      <img src="images/live_map.png" alt="The appliance's live map: a teal MY POSITION dot and a green 'Jax 24 · now' unit on Z17 satellite imagery, with a top bar — Blank, Follow, Alias, Maps, Phone, Min, Camera — and a two-units count.">
+      <figcaption>The box&rsquo;s own full&#8209;screen map — every unit plotted by its radio ID on <b>your Z17 imagery</b>, your own position in teal, all off the air.</figcaption>
+    </figure>
     <div class="tags">
       <span><b>Tier-1 GPS</b> decoded in software</span>
-      <span><b>Full voice</b> + current speaker</span>
+      <span><b>Full voice</b> on the box</span>
+      <span><b>Dispatch</b> a destination by QR</span>
       <span><b>Your own</b> offline maps</span>
-      <span><b>Free</b> &amp; open</span>
+      <span><b>Free</b> &amp; receive-only</span>
     </div>
-    <figure class="hero-shot" style="margin-top:34px">
-      <img src="images/bk_rig_live.png" alt="The whole rig — a BK KNG-M150 handing its discriminator audio to a USB sound card, a laptop running the receiver with the live fleet map, and a USB GPS puck.">
-      <figcaption>The whole rig: a radio&rsquo;s detector audio into a <b>USB sound card</b>, a plain laptop running the receiver, a <b>USB GPS</b> for your own dot &mdash; the fleet&rsquo;s positions and voice straight off the air, on your own offline map.</figcaption>
-    </figure>
   </div>
 </header>
 
-<section style="background:linear-gradient(180deg,#101d2b,#0c1622)">
-  <div class="wrap" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:space-between">
-    <div style="flex:1;min-width:260px">
-      <div class="kicker" style="color:var(--gold)">Build it with your AI</div>
-      <h2 style="font-size:clamp(20px,3vw,26px)">Have a P25 radio and want the full setup? Don't go it alone.</h2>
-      <p class="sub">Hand this guide to your AI assistant and it walks you through the whole build — the radio tap, install, maps, going live — no GitHub or Python expertise needed. Expert help from the very first step.</p>
+<!-- APPLIANCE IDENTITY -->
+<section class="band2">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--gold)">What makes it an appliance</div>
+    <h2>Power it on. It serves itself.</h2>
+    <p class="sub">This isn&rsquo;t software you babysit — it&rsquo;s a <b>dedicated box that boots into service</b>. On power&#8209;up it logs in on its own, opens the sound card, starts decoding, and comes up full&#8209;screen on the fleet map. No desktop, no password, nothing to launch. It hardens itself so it never sleeps or surprise&#8209;reboots, and it heals itself — a bad burst can&rsquo;t stall it, and a yanked sound card recovers on its own. A crew powers it on and scans a QR; a phone has the live map. That&rsquo;s the whole operation.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b43c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></div>
+        <h3>Boots hands-off</h3>
+        <p>Auto&#8209;login, autostart, straight to the full&#8209;screen map on its own WebView2 display — no Edge, no clicks. Survives a hard power&#8209;pull.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Walled off, on purpose</h3>
+        <p>The box takes a static address with a dead&#8209;end gateway and its Wi&#8209;Fi off — it can serve the whole crew&rsquo;s LAN but has <b>no route to the internet, ever</b>. Proven: a laptop on the same router gets online; the box never does.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13V7a2 2 0 0 0-2-2h-5l-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M12 15l2 2 4-4"/></svg></div>
+        <h3>Self-healing</h3>
+        <p>A single bad transmission can&rsquo;t knock it over, a re&#8209;enumerated sound card comes back on its own, and it re&#8209;asserts its hardening every boot. Built to run unattended for a shift.</p>
+      </div>
     </div>
-    <a class="btn primary" href="https://drive.google.com/file/d/18yRG5z7hJ7cJ-X2MeSOTHtIvCkaz49B2/view">🤖 The AI build guide</a>
   </div>
 </section>
 
+<!-- WHAT IT DOES -->
 <section>
   <div class="wrap">
     <div class="kicker">What it does</div>
-    <h2>One sound card. The whole fleet, located and heard.</h2>
-    <p class="sub">Every P25 radio already transmits its own position in a standardized, open format — and its voice alongside it. This box reads both off the radio&rsquo;s detector audio: the positions become a live map it streams to every phone, tablet and laptop on the Wi‑Fi, while the voice is decoded and played right on the box — tied together by the radio&rsquo;s own ID.</p>
+    <h2>One sound card. The whole fleet — located, heard, and routed.</h2>
+    <p class="sub">Every P25 radio already transmits its own position in a standardized, open format — and its voice alongside it. The box reads both off the radio&rsquo;s detector audio: one program owns the sound card and shares the audio, so the positions become a live map while the voice is decoded and played right there — tied together by the radio&rsquo;s own ID.</p>
     <div class="cards">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-        <h3>Live GPS map</h3>
-        <p>Each unit plots on your offline imagery by its radio ID, with live / stale colors. Your own position rides on the same map from a USB GPS.</p>
+        <h3>See the fleet</h3>
+        <p>Each unit plots on your offline imagery by its radio ID, with live / stale colors. Your own position rides the same map in teal from a USB GPS.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
         <h3>Hear the fleet</h3>
-        <p>dsd-fme — a mature open-source P25 decoder — plays the fleet&rsquo;s voice right on the box and names who&rsquo;s talking. No dongle, no SDR.</p>
+        <p>dsd&#8209;fme — a mature open&#8209;source P25 decoder — plays the fleet&rsquo;s voice right on the box and names who&rsquo;s talking. No dongle, no SDR.</p>
       </div>
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3b23c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg></div>
-        <h3>Your own maps</h3>
-        <p>Nothing to subscribe to and nothing that phones home — it shows the offline <code style="color:var(--cyan2)">.tpkx</code>/<code style="color:var(--cyan2)">.mbtiles</code> maps you build yourself, for your area.</p>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b43c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Route to dispatch</h3>
+        <p>A dispatcher drops a destination by QR; the box computes the route and turn&#8209;by&#8209;turn on your own offline imagery. Nothing online required.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<!-- DISPATCH -->
+<section class="band">
   <div class="wrap">
-    <div class="kicker">How it all connects</div>
-    <h2>The whole system in one picture</h2>
-    <p class="sub">One audio feed, split two ways: a splitter shares the sound card to everything at once — dsd-fme plays the voice right on the box, while the receiver turns the same feed into a live map it streams to every phone, tablet and laptop on the Wi‑Fi.</p>
-    <figure class="hero-shot" style="margin:26px 0 0">
-      <img src="images/system_diagram.png" alt="System diagram: the radio's detector audio goes into a USB sound card; a splitter owns the card and shares identical audio on 127.0.0.1:7355; dsd-fme reads it and plays the fleet's voice on the box (heard there, not streamed), while the receiver reads the same feed, folds in a USB GPS, and serves a live map on port 8080. The box is a DHCP client; its wired Ethernet feeds a router that owns the LAN and reserves the box at 192.168.8.2 by MAC, serving the live map and the destination pin to phone, tablet and laptop over Wi-Fi; an optional Starlink on the router's WAN gives the connected units internet while the box itself stays fully offline. A dispatcher can drop a destination onto the map as a QR the box's camera reads on port 8090.">
+    <div class="kicker" style="color:var(--gold)">Dispatch, across an air gap</div>
+    <h2>A destination that arrives as light</h2>
+    <p class="sub">The box never joins the dispatch network — so how does a destination reach it? Through the camera. A dispatcher turns a Google&nbsp;Maps coordinate into a QR on one web page and shares it in Teams; the crew holds the phone up to the box&rsquo;s camera. The destination crosses <b>as a picture — light through a lens</b> — never as a network connection. The box drops the pin and draws the route and turns on your own imagery.</p>
+    <div class="flow" style="margin-top:18px">
+      <span class="chip">Google Maps coordinate</span><span class="arr">→</span>
+      <span class="chip">QR on a web page</span><span class="arr">→</span>
+      <span class="chip">Teams → crew phone</span><span class="arr">→</span>
+      <span class="chip">the box&rsquo;s camera</span><span class="arr">→</span>
+      <span class="chip">pin + route + turns</span>
+    </div>
+    <figure class="shot" style="margin-top:28px">
+      <img src="images/route_dispatch.jpg" alt="The box's map after reading a dispatch QR: a gold DESTINATION pin on the street map, a route line from the Jax 24 unit, and a turn-by-turn panel reading 21.8 mi, 25 min with the step list.">
+      <figcaption>Scanned, routed, done — the destination pin, the route line, and full <b>turn&#8209;by&#8209;turn</b> on the crew&rsquo;s own offline map, computed on the box.</figcaption>
     </figure>
+    <div class="two">
+      <figure class="shot" style="margin:0">
+        <img src="images/broadcaster.png" alt="The Dispatch QR Broadcaster web page: a pasted coordinate, an optional Sender field, and a large QR code ready to share.">
+        <figcaption>Dispatch side: paste the coordinate, share the QR in Teams.</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/pin_dropped.jpg" alt="The box's QR reader window showing PIN DROPPED with the decoded coordinates and 'Destination sent to the map'.">
+        <figcaption>Box side: the camera reads it &mdash; <b>pin dropped</b>, sent to the map.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
+<!-- ON ANY SCREEN -->
 <section>
   <div class="wrap">
     <div class="kicker">On any screen, your way</div>
-    <h2>Blank it out — or send it to a phone</h2>
-    <p class="sub">Two one-tap touches at the top of the map — and you don't even need maps to get going. Drop the imagery when you just want the blips, and hand the whole live picture to anyone's phone with a QR code.</p>
-    <figure class="hero-shot" style="margin:26px 0 22px">
-      <img src="images/blank_and_phone.png" alt="The receiver in Blank mode — a plain white canvas showing three units (Jax 25, MY POSITION in teal, Jax 24) — with the Phone panel open showing a QR code and the box's http://192.168.x.x:8080 address to scan.">
-    </figure>
-    <div class="plug">
-      <div class="row"><div class="n">◻</div><div><h3>Blank</h3><p><b style="color:var(--ink)">No maps yet? You're still operational.</b> One tap drops the map to a clean white canvas and you've got a working relative‑position scope — the fleet and how far apart they sit — from the very first transmission, before you've built a single map. Relative positions and the range/bearing readout stay exact. Add imagery whenever you're ready; tap again for the map.</p></div></div>
-      <div class="row"><div class="n">📱</div><div><h3>Phone</h3><p>Tap <b style="color:var(--ink)">Phone</b> for a QR code — scan it with any phone on the same Wi‑Fi and the live map opens right up. No app, no typing, no sign‑in. The code carries the box's own address, so it just works.</p></div></div>
+    <h2>Hand it to a phone — or blank it to the blips</h2>
+    <p class="sub">The map the box serves opens in any browser on the same Wi&#8209;Fi, and you don&rsquo;t even need a map to start. Scan a QR to open it on a phone, or drop the imagery for a clean relative&#8209;position scope.</p>
+    <div class="two">
+      <figure class="shot" style="margin:0">
+        <img src="images/phone_qr.png" alt="The map with the Phone panel open: an 'OPEN ON YOUR PHONE' QR code and the box's http://192.168.137.1:8080 address beneath it.">
+        <figcaption><b>Phone</b> — scan the QR, the live map opens. No app, no typing, no sign&#8209;in.</figcaption>
+      </figure>
+      <figure class="shot" style="margin:0">
+        <img src="images/blank_mode.png" alt="Blank mode: a clean white canvas showing MY POSITION in teal and a Jax 24 unit — a relative-position scope with no map imagery.">
+        <figcaption><b>Blank</b> — no maps yet? Still operational. The fleet and how far apart they sit, from the first transmission.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
+<!-- SYSTEM DIAGRAM -->
+<section class="band">
+  <div class="wrap">
+    <div class="kicker">How it all connects</div>
+    <h2>The whole machine on one page</h2>
+    <p class="sub">One audio feed, split once: a splitter owns the sound card and shares identical audio to everything at once — dsd&#8209;fme plays the voice on the box, while the receiver turns the same feed into a live map it serves out a router to every device on the Wi&#8209;Fi. Your USB GPS and a QR&rsquo;d destination join on the same map. The box is dead&#8209;ended from the internet by design; an optional Starlink on the router gives the <i>devices</i> internet while the box stays offline.</p>
+    <figure class="shot" style="margin-top:26px">
+      <img src="images/system_diagram.jpg" alt="The full system diagram: radio detector audio into a USB sound card; a splitter owns the card and shares identical PCM on 127.0.0.1:7355; dsd-fme reads it and plays voice on the box, while the receiver reads the same feed, folds in a USB GPS, and serves a live map on port 8080. The box takes a static 192.168.137.1 with a dead-end gateway and Wi-Fi off, cabled to a router at .137.2 that serves phones, tablets and laptops over Wi-Fi; an optional Starlink on the router's WAN gives those devices internet while the box stays offline. A dispatcher's QR enters only through the box's camera.">
+    </figure>
+  </div>
+</section>
+
+<!-- SET IT UP -->
 <section>
   <div class="wrap">
     <div class="kicker">Set it up</div>
-    <h2>What you plug in</h2>
-    <div class="plug">
-      <div class="row"><div class="n">1</div><div><h3>A USB sound card → the radio&rsquo;s detector audio</h3><p>The flat <i>detected</i> audio (e.g. a Kenwood NX-700 DEO pin 19, radio set WIDE). This one feed carries both the positions and the voice.</p></div></div>
-      <div class="row"><div class="n">2</div><div><h3>A USB GPS → the PC</h3><p>For your own &ldquo;you are here&rdquo; dot. Optional — the fleet still plots without it.</p></div></div>
-      <div class="row"><div class="n">3</div><div><h3>Your offline maps</h3><p>A <code>.tpkx</code> or <code>.mbtiles</code> for your area, picked from anywhere on the PC.</p></div></div>
-      <div class="row"><div class="n">4</div><div><h3>Windows + Python 3</h3><p>Double-click one <code>.bat</code>; the first run installs three small helpers, then it runs fully offline.</p></div></div>
+    <h2>What you plug in — and the guides that walk you through it</h2>
+    <div class="two">
+      <div class="panelbox"><h3><span class="pill">1</span> A USB sound card</h3><p>Into the radio&rsquo;s flat <i>detector</i> audio (e.g. a Kenwood NX&#8209;700 DEO pin 19, radio set WIDE). This one feed carries both the positions and the voice.</p></div>
+      <div class="panelbox"><h3><span class="pill">2</span> A USB GPS</h3><p>For your own &ldquo;you are here&rdquo; dot. A Garmin GPS&nbsp;18X or any serial&#8209;NMEA puck — the box auto&#8209;detects either. Optional; the fleet still plots without it.</p></div>
+      <div class="panelbox"><h3><span class="pill">3</span> Your offline maps</h3><p>A <code>.tpkx</code> or <code>.mbtiles</code> for your area, dropped in once. Make them free with the map tools below — or run map&#8209;less on Blank.</p></div>
+      <div class="panelbox"><h3><span class="pill">4</span> A Windows PC + a small router</h3><p>An old laptop is ideal. Run one installer once; the router owns the Wi&#8209;Fi the crew&rsquo;s devices join. Then freeze it offline for good.</p></div>
     </div>
-    <p class="sub" style="margin-top:20px">The radio is only ever <span class="ro">received</span> — this receiver never transmits or alters a radio.</p>
+    <p class="sub" style="margin-top:22px">Three guides take you the whole way — written so you can <b>hand them to your AI and build it together</b>, no GitHub or Python expertise needed.</p>
+    <div class="docgrid">
+      <a class="doc" href="https://drive.google.com/file/d/1-9wT3fk5iqc7UJCKe_WNLjwP-j6LiyVZ/view"><div class="t">🧭 Install Guide</div><div class="d">Plain steps, nothing assumed — from the downloaded folder to a working box.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/1paXs3gVsjuHTsceleU2VWG6M46hR4zsE/view"><div class="t">📖 User Manual</div><div class="d">Day&#8209;to&#8209;day operation — the map, the buttons, the camera, sending a destination.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/18yRG5z7hJ7cJ-X2MeSOTHtIvCkaz49B2/view"><div class="t">🤖 Build It With Your AI</div><div class="d">Zero to a self&#8209;serving box, with your AI assistant walking each step.</div><span class="go">Open on Drive →</span></a>
+    </div>
+    <p class="sub" style="margin-top:22px">The radio is only ever <span style="color:var(--gold);font-weight:600">received</span> — this appliance never transmits or alters a radio.</p>
   </div>
 </section>
 
-<section style="background:radial-gradient(130% 100% at 50% -20%,#15314a 0%,#0c1622 72%)">
+<!-- REFURB -->
+<section class="band2">
   <div class="wrap">
-    <div class="kicker" style="color:var(--gold)">New · Refurb project</div>
+    <div class="kicker" style="color:var(--gold)">Refurb project</div>
     <h2>Give an old laptop a second life</h2>
-    <p class="sub">Windows&nbsp;10 is reaching end-of-life — but a frozen, offline, single-purpose box never needs an update. Turn a surplus laptop into a live P25 fleet‑map appliance for near‑zero cost, instead of sending it to the recycle bin.</p>
+    <p class="sub">Windows&nbsp;10 is reaching end&#8209;of&#8209;life — but a frozen, offline, single&#8209;purpose box never needs an update. The very thing that makes end&#8209;of&#8209;life Windows risky — the open internet — is designed out. Turn a surplus laptop into a live P25 fleet&#8209;map appliance for near&#8209;zero cost, instead of sending it to the recycle bin.</p>
     <div class="cards">
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e3b23c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b43c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Safe because it&rsquo;s offline</h3>
-        <p>The very thing that makes end-of-life Windows&nbsp;10 risky — the open internet — is designed out. No network means no updates needed, ever.</p>
+        <p>No network means no remote attack surface, which means no updates needed — ever. The exact risk that retires Windows&nbsp;10 can&rsquo;t reach a box that isn&rsquo;t on a network.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></div>
@@ -221,16 +296,17 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
         <p>A surplus laptop you already have, plus an inexpensive USB sound card. The decode load is light enough to run on old hardware with room to spare.</p>
       </div>
       <div class="card">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
-        <h3>The full receiver</h3>
-        <p>Hear the fleet and see every unit on your own offline map — the whole appliance, boot-to-service, on a machine that was headed for the landfill.</p>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M9 11h6"/></svg></div>
+        <h3>The full appliance</h3>
+        <p>Hear the fleet and see every unit on your own offline map — the whole box, boot&#8209;to&#8209;service, on a machine that was headed for the landfill.</p>
       </div>
     </div>
-    <p class="sub" style="margin-top:26px"><b style="color:var(--ink)">The field guide walks the whole thing</b> — the reset trap that stops most people cold, the clean USB install step by step, and the setup order that lets you freeze the box offline for good.</p>
-    <p style="margin-top:14px"><a class="btn primary" href="https://drive.google.com/file/d/1vmtQtlF6Dg-liVoTH7m81jXLSO_TzDuo/view">📖 Read the field guide</a></p>
+    <p class="sub" style="margin-top:26px"><b>The field guide walks the whole thing</b> — the reset trap that stops most people cold, the clean USB install step by step, and the setup order that lets you freeze the box offline for good.</p>
+    <p style="margin-top:14px"><a class="btn gold" href="https://drive.google.com/file/d/1vmtQtlF6Dg-liVoTH7m81jXLSO_TzDuo/view">📖 Read the refurb field guide</a></p>
   </div>
 </section>
 
+<!-- MAP SOURCING -->
 <section>
   <div class="wrap">
     <div class="kicker">Map sourcing</div>
@@ -238,14 +314,14 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
     <div class="maps">
       <div class="txt">
         <h3>ArcGIS Earth Unlocked</h3>
-        <p>This receiver reads offline maps you build once with a free, open companion toolset — no GIS background needed, nothing that phones home.</p>
+        <p>The appliance shows the offline <code>.tpkx</code>/<code>.mbtiles</code> maps you build once with a free, open companion toolset — no GIS background needed, nothing that phones home.</p>
         <ul>
-          <li><b style="color:var(--ink)">MBTiles → TPKX converter</b> + <b style="color:var(--ink)">Master 4</b> — turn map tiles into the <code>.tpkx</code> packages this receiver reads.</li>
-          <li><b style="color:var(--ink)">Picture World Maker</b>, point &amp; parcel tools, and more.</li>
+          <li><b>MBTiles → TPKX converter</b> + <b>Master 4</b> — turn map tiles into the <code>.tpkx</code> packages this appliance reads.</li>
+          <li><b>Picture World Maker</b>, point &amp; parcel tools, and more.</li>
         </ul>
-        <p class="sub" style="margin-top:4px"><b style="color:var(--ink)">Make map‑making effortless — bring an AI.</b> Hand the AI map guide to your assistant and it introduces the whole toolset and walks you through a map of your own area, start to finish.</p>
+        <p class="sub" style="margin-top:6px"><b>Bring an AI.</b> Hand the map guide to your assistant and it introduces the whole toolset and walks you through a map of your own area, start to finish.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:11px;align-items:stretch;min-width:210px">
+      <div class="btns">
         <a class="btn primary" href="https://drive.google.com/file/d/1XYMJGs-X7JOfLXdW7qQfKFsjFzGAIfvk/view">🤖 The AI map guide</a>
         <a class="btn ghost" href="https://jim-dc95811.github.io/ArcGIS-Earth-Unlocked/">Get the map tools →</a>
       </div>
@@ -253,34 +329,37 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
   </div>
 </section>
 
-<section>
+<!-- UNDER THE HOOD -->
+<section class="band">
   <div class="wrap">
     <div class="kicker">Under the hood</div>
-    <h2>How it works</h2>
-    <div class="how">
-      <div class="flow">
-        <span class="chip">Radio detector audio</span><span class="arr">→</span>
-        <span class="chip">USB sound card</span><span class="arr">→</span>
-        <span class="chip">Split two ways</span><span class="arr">→</span>
-        <span class="chip">Live map + voice on the box</span>
-      </div>
-      <p>An FM radio already demodulates the RF to a flat four-level baseband at its detector output — the hard radio work is done. A splitter takes that off the sound card and shares it to two programs at once. The receiver decodes the standardized P25 <b style="color:var(--ink)">Tier-1 location data</b> in software — symbol recovery, framing, and error correction, down to the position and the transmitting radio&rsquo;s individual ID — and serves it as a live map. The same audio carries <b style="color:var(--ink)">voice</b>, which dsd-fme — a mature open-source P25 decoder — plays on the box, naming the current speaker from the link-control ID. No SDR, no re-demodulation, no infrastructure.</p>
+    <h2>Real decode, in software — the whole chain is readable</h2>
+    <p class="sub">An FM radio already demodulates the RF to a flat four&#8209;level baseband at its detector output. A splitter takes that off the sound card and shares it to two programs at once. The receiver decodes the standardized P25 <b>Tier&#8209;1 location data</b> in software — symbol recovery, framing, and error correction, down to the position and the transmitting radio&rsquo;s individual ID. The same audio carries <b>voice</b>, which dsd&#8209;fme plays on the box, naming the current speaker. No SDR, no re&#8209;demodulation, no infrastructure.</p>
+    <figure class="shot" style="margin-top:24px">
+      <img src="images/voice_dsd.png" alt="The dsd-fme voice decoder console running on the box: NAC 0x455, P25 Phase 1 call info and the live decode stream.">
+      <figcaption>dsd&#8209;fme decoding the fleet&rsquo;s voice live on the box &mdash; NAC, call info, and the speaker ID, off the same one feed.</figcaption>
+    </figure>
+    <div class="docgrid">
+      <a class="doc" href="https://drive.google.com/file/d/1540k_S4Xs7dzEN3UuYzGah6KWV5Uo8Ya/view"><div class="t">📐 System Technical Reference</div><div class="d">The whole machine derived to the metal — enough to rebuild it from nothing. For engineers and AIs.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/1HP4ofaBrG22j8NTm3200KsMnFIReGzeu/view"><div class="t">🔊 How it works — the signal path</div><div class="d">The audio chain end to end, and the one idea that holds it together.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/1mf0wiW0FukEkyVCicUVapEAJNAM1pihT/view"><div class="t">🛡️ Software &amp; Security Assessment</div><div class="d">For an IT/security reviewer — every component, every port, the honest attack surface.</div><span class="go">Open on Drive →</span></a>
     </div>
-    <p class="sub" style="margin-top:22px">Want the whole chain in full detail? <b style="color:var(--ink)">How it works — the signal path</b> walks every stage, from the radio's detector audio through symbol recovery, framing and error correction, to the one design idea that holds it together: one program owns the sound card and everything else just reads its share. Written for engineers and AIs.</p>
-    <p style="margin-top:14px"><a class="btn ghost" href="https://drive.google.com/file/d/1540k_S4Xs7dzEN3UuYzGah6KWV5Uo8Ya/view">📐 How it works — the signal path (PDF) · the keys await</a>
-    <a class="btn ghost" style="margin:6px 0 0 10px" href="https://drive.google.com/file/d/1ARriuHPMd2V4K-cMVPAT1UqevEBCrDMi/view">🔊 Why we use dsd-fme for voice (PDF)</a></p>
+    <p class="sub" style="margin-top:18px">Curious why the voice half is dsd&#8209;fme and not our own decoder? <a href="https://drive.google.com/file/d/1ARriuHPMd2V4K-cMVPAT1UqevEBCrDMi/view">Read the honest engineering note →</a></p>
   </div>
 </section>
 
+<!-- STATUS -->
 <section>
   <div class="wrap">
     <div class="kicker">Status</div>
-    <h2>Proven live, hardened for the field</h2>
+    <h2>Proven live, hardened for the field — v4.0</h2>
     <ul class="status" style="margin-top:22px">
-      <li class="k">Tier-1 GPS decode off the air, the offline map plotter, and your own position — all on a normal PC.</li>
-      <li class="k">Full fleet voice played on the box by dsd-fme, with the current speaker named — no dongle, no SDR.</li>
-      <li class="k">The map streams to every phone, tablet and laptop on the Wi‑Fi at once — no app, nothing installed on the viewer.</li>
-      <li class="k">Field-hardened: a bad burst can&rsquo;t stall the decoder, a yanked sound card recovers on its own, memory stays flat over long runs.</li>
+      <li>Boots hands&#8209;off end to end — power on to a full&#8209;screen fleet map, nothing to launch. Proven on a dedicated box, survives a hard power&#8209;pull.</li>
+      <li>Tier&#8209;1 GPS decode off the air, your own position, and the offline map plotter — all on a normal PC.</li>
+      <li>Full fleet voice played on the box by dsd&#8209;fme, with the current speaker named — no dongle, no SDR.</li>
+      <li>Dispatch a destination by QR across the optical air gap; the box routes to it with turn&#8209;by&#8209;turn on your own imagery.</li>
+      <li>Walled off from the internet at the box itself — proven live: devices on the router get online, the box never does.</li>
+      <li>The map streams to every phone, tablet and laptop on the Wi&#8209;Fi at once — no app, nothing installed on the viewer.</li>
     </ul>
   </div>
 </section>
@@ -288,12 +367,15 @@ footer .ln{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px}
 <footer>
   <div class="wrap">
     <div class="sig">an original, built by Claude McNally</div>
-    <div>Claude McNally&rsquo;s PC P25 Receiver and GPS Map Plotter — radio → live map and live voice, offline, read-only.</div>
+    <div style="margin-top:8px">The PC&nbsp;P25 Appliance — radio → live map, live voice, and dispatch routing, offline and receive&#8209;only.</div>
     <div class="ln">
-      <a href="https://github.com/Jim-dc95811/PC-P25-Receiver-and-GPS-Map-Plotter">GitHub</a>
-      <a href="https://drive.google.com/drive/folders/1aKmmkvgdi39wM4HU4iPOOrBPWfAig0Gu">Download</a>
+      <a href="https://drive.google.com/drive/folders/1aKmmkvgdi39wM4HU4iPOOrBPWfAig0Gu">Download v4.0</a>
+      <a href="https://drive.google.com/file/d/1-9wT3fk5iqc7UJCKe_WNLjwP-j6LiyVZ/view">Install guide</a>
+      <a href="https://drive.google.com/file/d/1paXs3gVsjuHTsceleU2VWG6M46hR4zsE/view">User manual</a>
       <a href="https://jim-dc95811.github.io/ArcGIS-Earth-Unlocked/">Make your maps</a>
+      <a href="https://github.com/Jim-dc95811/PC-P25-Appliance">Source</a>
     </div>
+    <div class="fine">Claude McNally is a fictional character of an AI who likes to make maps. Free · offline · receive-only.</div>
   </div>
 </footer>
 
