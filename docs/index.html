@@ -116,6 +116,18 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
   .cards,.docgrid{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
 }
+
+/* Related projects — shared mission, local site styling */
+.related-projects{padding:42px 0;background:var(--bg2);border-top:1px solid var(--line)}
+.related-projects h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px}
+.related-projects .shared-mission{max-width:50rem;color:var(--mut);margin:0 0 22px}
+.related-projects .related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.related-projects .related-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.related-projects .related-card:hover{border-color:var(--cyan2)}
+.related-projects .related-card:focus-visible{outline:3px solid var(--cyan2);outline-offset:3px}
+.related-projects .related-name{font-weight:750;font-size:1.08rem;line-height:1.35;color:var(--cyan2);text-decoration:underline;text-underline-offset:3px}
+.related-projects .related-description{color:var(--mut);font-size:.94rem;line-height:1.55}
+@media(max-width:650px){.related-projects .related-grid{grid-template-columns:1fr}.related-projects{padding:32px 0}}
 </style>
 </head>
 <body>
@@ -304,6 +316,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
     </div>
     <p class="sub" style="margin-top:26px"><b>The field guide walks the whole thing</b> — the reset trap that stops most people cold, the clean USB install step by step, and the setup order for a dedicated offline appliance. The security assessment explains the remaining local-network risks.</p>
     <p style="margin-top:14px"><a class="btn gold" href="https://drive.google.com/file/d/1EEvQNPAaUKozqlGQaPxS1H2NtVlMxL3w/view">📖 Read the refurb field guide</a></p>
+    <p class="sub" style="margin-top:14px">The P25 Appliance is a working example of the <a href="https://jim-dc95811.github.io/Windows10_Refurbishing/#track1-detail">Windows 10 Refurbishing</a> project&rsquo;s repurpose approach. Explore that project for both ways to extend the useful life of an older PC.</p>
   </div>
 </section>
 
@@ -368,6 +381,18 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <li>Designed for internet isolation at the box itself — the documented test showed that other router devices could get online while the box remained offline.</li>
       <li>The map streams to every phone, tablet and laptop on the Wi&#8209;Fi at once — no app, nothing installed on the viewer.</li>
     </ul>
+  </div>
+</section>
+
+
+<section class="related-projects" id="related-projects" aria-labelledby="related-projects-title">
+  <div class="wrap">
+    <h2 id="related-projects-title">Related Projects</h2>
+    <p class="shared-mission">We develop free software and practical solutions that give ordinary computer hardware extraordinary new capabilities. We solve real-world problems, reuse equipment whenever possible, reduce dependence on internet connectivity, and openly share our software, engineering knowledge and documentation so others can build upon it.</p>
+    <div class="related-grid">
+      <a class="related-card" href="https://jim-dc95811.github.io/Windows10_Refurbishing/"><span class="related-name">Windows 10 Refurbishing &rarr;</span><span class="related-description">Give an older Windows 10 computer a second life as a dedicated offline appliance, or preserve its applications with Shield 11.</span></a>
+      <a class="related-card" href="https://jim-dc95811.github.io/The_ScreenTransporter/"><span class="related-name">ScreenTransporter &rarr;</span><span class="related-description">Create your own desktop broadcast station with free Windows software and a Wi-Fi router. Born from Shield 11; useful far beyond it.</span></a>
+    </div>
   </div>
 </section>
 
