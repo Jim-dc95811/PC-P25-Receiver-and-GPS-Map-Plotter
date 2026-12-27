@@ -137,7 +137,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
     <div class="eyebrow"><span class="dot"></span> v4.1 · field-tested · receive-only</div>
     <h1><span class="cm">Claude McNally&rsquo;s PC P25 Receiver &amp; GPS Map Plotter</span>The PC&nbsp;P25 Appliance v4.1</h1>
     <p class="lede"><b>The PC P25 Appliance is a free Windows software package</b> that decodes supported <b>P25 Tier 1 GPS location information</b> from received C4FM radio signals, parses the coordinates and plots each reporting radio by its unit ID on a live map, while playing supported clear voice communications.</p>
-    <p class="sub" style="margin-top:12px">It uses a <b>two-way radio receiver, a USB sound card and an optional GPS receiver</b> for your own position. A camera reads destination QR codes so the software can plot the destination and display on-screen turn-by-turn directions. After setup and preparation of offline map and routing data, the system operates without an internet connection.</p>
+    <p class="sub" style="margin-top:12px">It uses a <b>two-way radio receiver, a USB sound card and an optional GPS receiver</b> for your own position. A camera reads destination QR codes so the software can plot the destination and display on-screen turn-by-turn directions. After setup and preparation of offline map and routing data, the system operates on its own screen with no internet connection or router required. Sharing the live map on a local network is optional.</p>
     <div class="cta">
       <a class="btn gold" href="https://drive.google.com/drive/folders/1i77tGVvjxLpBbRU92MZ_0RHUhX1iBtuT">⬇ Download v4.1</a>
       <a class="btn ghost" href="https://drive.google.com/file/d/10WmItoXAJpId-uwmgHkWciDf4jDahdn0/view">🧭 Install guide</a>
@@ -175,8 +175,8 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Walled off, on purpose</h3>
-        <p>The box takes a static address with a dead&#8209;end gateway and its Wi&#8209;Fi off — it can serve the whole crew&rsquo;s LAN but has <b>no intended route to the internet after provisioning</b>. The documented test showed that a laptop on the same router could get online while the appliance remained offline.</p>
+        <h3>Time-frozen, on purpose</h3>
+        <p>Prepare the software and local data, prove the appliance works, then <b>permanently disconnect it from the internet</b>. Leave Windows Update and background services unchanged. No router or gateway is needed for standalone operation; check the clock locally when needed.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13V7a2 2 0 0 0-2-2h-5l-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M12 15l2 2 4-4"/></svg></div>
@@ -244,7 +244,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker">On any screen, your way</div>
     <h2>Hand it to a phone — or blank it to the blips</h2>
-    <p class="sub">The map the box serves opens in a browser on the same trusted Wi&#8209;Fi, and you don&rsquo;t even need a map to start. Scan a QR to open it on a phone, or drop the imagery for a clean relative&#8209;position scope.</p>
+    <p class="sub">The appliance works on its own screen. If you choose to share its live map on a trusted local Wi&#8209;Fi network, it opens in a browser; no internet service is required. You don&rsquo;t even need a map to start. Scan a QR to open it on a phone, or drop the imagery for a clean relative&#8209;position scope.</p>
     <div class="two">
       <figure class="shot" style="margin:0">
         <img src="images/phone_qr.png" alt="The map with the Phone panel open: an 'OPEN ON YOUR PHONE' QR code and the box's http://192.168.137.1:8080 address beneath it.">
@@ -263,9 +263,10 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker">How it all connects</div>
     <h2>The whole machine on one page</h2>
-    <p class="sub">One audio feed, split once: a splitter owns the sound card and shares identical audio to everything at once — dsd&#8209;fme plays the voice on the box, while the receiver turns the same feed into a live map it serves out a router to every device on the Wi&#8209;Fi. Your USB GPS and a QR&rsquo;d destination join on the same map. The box is dead&#8209;ended from the internet by design; an optional Starlink on the router gives the <i>devices</i> internet while the box stays offline.</p>
+    <p class="sub">One audio feed, split once: a splitter owns the sound card and shares identical audio to the receiver and voice decoder. The receiver plots locations and dsd&#8209;fme plays voice on the box. Your USB GPS and a QR&rsquo;d destination join on the same map. The core appliance needs no network. The drawing below records the optional local map-sharing configuration, not a requirement of the software.</p>
+    <p class="sub"><b>Optional networked deployment:</b> the documented router configuration keeps the appliance on a trusted LAN without intended internet access. It is not the same as Shield 11&rsquo;s fleet-wide dead-end gateway at a second router.</p>
     <figure class="shot" style="margin-top:26px">
-      <img src="images/system_diagram.jpg" alt="The full system diagram: radio detector audio into a USB sound card; a splitter owns the card and shares identical PCM on 127.0.0.1:7355; dsd-fme reads it and plays voice on the box, while the receiver reads the same feed, folds in a USB GPS, and serves a live map on port 8080. The box takes a static 192.168.137.1 with a dead-end gateway and Wi-Fi off, cabled to a router at .137.2 that serves phones, tablets and laptops over Wi-Fi; an optional Starlink on the router's WAN gives those devices internet while the box stays offline. A dispatcher's QR enters only through the box's camera.">
+      <img src="images/system_diagram.jpg" alt="Documented optional network-sharing layout, not required for standalone operation: radio detector audio into a USB sound card; a splitter owns the card and shares identical PCM on 127.0.0.1:7355; dsd-fme reads it and plays voice on the box, while the receiver reads the same feed, folds in a USB GPS, and serves a live map on port 8080. The box takes a static 192.168.137.1 with a dead-end gateway and Wi-Fi off, cabled to a router at .137.2 that serves phones, tablets and laptops over Wi-Fi; an optional Starlink on the router's WAN gives those devices internet while the box stays offline. A dispatcher's QR enters only through the box's camera.">
     </figure>
   </div>
 </section>
@@ -279,7 +280,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <div class="panelbox"><h3><span class="pill">1</span> A two-way radio receiver + USB sound card</h3><p>Into the radio&rsquo;s flat <i>detector</i> audio (e.g. a Kenwood NX&#8209;700 DEO pin 19, radio set WIDE). This one feed carries both the positions and the voice.</p></div>
       <div class="panelbox"><h3><span class="pill">2</span> A USB GPS receiver</h3><p>For your own &ldquo;you are here&rdquo; dot. A Garmin GPS&nbsp;18X or any serial&#8209;NMEA puck — the box auto&#8209;detects either. Optional; the fleet still plots without it.</p></div>
       <div class="panelbox"><h3><span class="pill">3</span> Your offline maps</h3><p>A <code>.tpkx</code> or <code>.mbtiles</code> for your area, dropped in once. Make them free with the map tools below — or run map&#8209;less on Blank.</p></div>
-      <div class="panelbox"><h3><span class="pill">4</span> A Windows PC + a small router</h3><p>A suitable surplus laptop can work well. Follow the v4.1 install guide to provision and test the PC. The router serves the crew&rsquo;s local network.</p></div>
+      <div class="panelbox"><h3><span class="pill">4</span> A Windows PC</h3><p>A suitable surplus laptop can work well. Follow the v4.1 install guide to provision and test the PC. A small router is optional, only if you want to share the map with other devices.</p></div>
     </div>
     <p class="sub" style="margin-top:22px">Initial provisioning and dependency downloads require internet access. Offline imagery and route data must be prepared for your area before offline navigation is available. Three v4.1 guides take you the whole way — written so you can <b>hand them to your AI and build it together</b>, no GitHub or Python expertise needed.</p>
     <div class="docgrid">
@@ -296,12 +297,12 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker" style="color:var(--gold)">Refurb project</div>
     <h2>Give an old laptop a second life</h2>
-    <p class="sub">Mainstream Windows&nbsp;10 support ended in October 2025. A dedicated, internet-isolated appliance gives suitable surplus hardware a second life. Use a supported or maintained operating system where practical, provision the PC before isolating it, and plan periodic maintenance. Keep a useful laptop out of the recycle bin.</p>
+    <p class="sub">Mainstream Windows&nbsp;10 support ended in October 2025. A dedicated, time-frozen appliance gives suitable surplus hardware a second life. Set it up once, prove it works, then keep it disconnected from the internet. There is no requirement to disable Windows Update; the connection, not Windows, is what changes. Check the clock locally as needed. Keep a useful laptop out of the recycle bin.</p>
     <div class="cards">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b43c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Reduced exposure by design</h3>
-        <p>Internet isolation reduces exposure, but the appliance still serves a local network and accepts local inputs. Use a trusted LAN, review the security assessment, and maintain the system appropriately.</p>
+        <p>An offline standalone appliance removes direct internet exposure. If you opt into local map sharing, use a trusted local network and review the security assessment.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></div>
@@ -379,7 +380,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <li>Supported clear voice played on the box by dsd&#8209;fme, with the current speaker identified where available — no dongle, no SDR.</li>
       <li>Dispatch a destination by QR across the optical air gap; the box routes to it with turn&#8209;by&#8209;turn on your own imagery.</li>
       <li>Designed for internet isolation at the box itself — the documented test showed that other router devices could get online while the box remained offline.</li>
-      <li>The map streams to every phone, tablet and laptop on the Wi&#8209;Fi at once — no app, nothing installed on the viewer.</li>
+      <li>With optional local map sharing, compatible phones, tablets and laptops can view the live map in a browser — no added viewer app.</li>
     </ul>
   </div>
 </section>
