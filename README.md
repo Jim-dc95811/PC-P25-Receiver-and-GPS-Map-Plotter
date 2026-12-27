@@ -4,7 +4,9 @@
 
 It uses a two-way radio receiver, a USB sound card, and an optional GPS receiver for your own position. A camera reads destination QR codes so the software can plot the destination and display on-screen turn-by-turn directions.
 
-After initial setup and preparation of offline map and routing data, the software operates without an internet connection. You supply the Windows computer and hardware; the software turns them into a receive-only appliance for authorized radio traffic on a trusted local network.
+After initial setup and preparation of offline map and routing data, the software operates independently on the PC's own screen. You supply the computer and hardware. A router or gateway is not required for the receive-only appliance; live-map sharing to a trusted local network is optional.
+
+**Time freezing:** provision the dedicated PC, verify the job works, then permanently disconnect it from the internet. Leave Windows Update and background services unchanged, and correct the clock locally as needed. The installation guide's Part 4 is an optional local-map-sharing configuration, not a dependency of the appliance.
 
 [Visit the public v4.1 website](https://jim-dc95811.github.io/PC-P25-Receiver-and-GPS-Map-Plotter/)
 
@@ -14,7 +16,7 @@ After initial setup and preparation of offline map and routing data, the softwar
 
 ![The original PC P25 receiver equipment](images/bk_rig_live.png)
 
-The original receiver evolved into the dedicated PC P25 Appliance. The appliance is the current public deployment: a compatible radio feed and an ordinary Windows PC, with optional operator GPS, supported offline maps, and a local viewing network. It plots compatible radios that transmit supported location data, plays supported authorized clear voice on the PC, and supports offline routing when appropriate routing data has been prepared.
+The original receiver evolved into the dedicated PC P25 Appliance. The appliance is the current public deployment: a compatible radio feed and an ordinary Windows PC, with optional operator GPS, supported offline maps, and optional local map sharing. It plots compatible radios that transmit supported location data, plays supported authorized clear voice on the PC, and supports offline routing when appropriate routing data has been prepared.
 
 Use the **v4.1** package and its matching guides above. Initial setup needs internet access; normal operation after provisioning does not. Use authorized traffic and a trusted isolated network, and do not rely on the appliance as a sole source of safety-critical information.
 
