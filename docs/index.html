@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PC P25 Appliance</title>
-<meta name="description" content="A dedicated box that boots straight into a live P25 fleet map — hear every unit, see where they are, drop a destination from dispatch. Off the air, fully offline, receive-only.">
+<title>PC P25 Appliance v4.1</title>
+<meta name="description" content="PC P25 Appliance v4.1: a dedicated receive-only PC for compatible P25 location and clear voice, local fleet maps, and offline destination routing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap">
@@ -122,9 +122,9 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
 
 <header>
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span> Proven live · boots into service · receive-only</div>
-    <h1><span class="cm">Claude McNally&rsquo;s PC P25 Receiver &amp; GPS Map Plotter</span>The PC&nbsp;P25 Appliance</h1>
-    <p class="lede">A dedicated box that <b>boots straight into a live map of your P25 fleet</b> — every radio plotted by its own ID, your position beside them, the fleet&rsquo;s voice played right on the box. Power it on and walk away. It serves that live map to every phone, tablet and laptop on the Wi&#8209;Fi, <b>fully offline</b> — no SDR, no base station, no internet, no cloud.</p>
+    <div class="eyebrow"><span class="dot"></span> v4.1 · field-tested · receive-only</div>
+    <h1><span class="cm">Claude McNally&rsquo;s PC P25 Receiver &amp; GPS Map Plotter</span>The PC&nbsp;P25 Appliance v4.1</h1>
+    <p class="lede">A dedicated box that <b>boots straight into a live map of your P25 fleet</b> — compatible radios that report supported positions plotted by ID, your position beside them, and supported clear voice played right on the box. It serves that live map to phones, tablets and laptops on a trusted local network, <b>offline after initial setup</b> — no SDR, no base station, no cloud.</p>
     <div class="cta">
       <a class="btn gold" href="https://drive.google.com/drive/folders/1i77tGVvjxLpBbRU92MZ_0RHUhX1iBtuT">⬇ Download v4.1</a>
       <a class="btn ghost" href="https://drive.google.com/file/d/10WmItoXAJpId-uwmgHkWciDf4jDahdn0/view">🧭 Install guide</a>
@@ -132,15 +132,15 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
     </div>
     <figure class="shot">
       <img src="images/route_dispatch.jpg" alt="The appliance's full-screen map: a green 'Jax 24 · now' unit, a gold DESTINATION pin, a route line between them, and a turn-by-turn panel reading 21.8 mi, 25 min with the step list.">
-      <figcaption>The appliance in action &mdash; a dispatched destination routed with full <b>turn&#8209;by&#8209;turn</b> on the crew&rsquo;s own offline imagery, the fleet riding the same map.</figcaption>
+      <figcaption>Earlier v4.0 field-test screenshot &mdash; a dispatched destination routed with <b>turn&#8209;by&#8209;turn</b> guidance on the crew&rsquo;s offline imagery. The current v4.1 build retains this map interface.</figcaption>
     </figure>
     <figure class="shot" style="margin-top:22px">
       <img src="images/rig_layout.jpg" alt="The real equipment layout: a BK KNG-M150 radio (wideband analog RX, digital TX) feeding its discriminator audio to a Behringer UFO202 USB sound card, into an HP laptop running the v4.1 fleet map with a dispatch route and turn-by-turn; a Garmin USB GPS puck on the right, and a phone showing a dispatcher's QR in a Teams meeting.">
-      <figcaption>The whole rig, nothing exotic. A <b>BK KNG&#8209;M150</b> hands its discriminator audio to a <b>Behringer UFO202</b> USB sound card; the laptop decodes the whole fleet off that one feed and plots it on your own offline map, with a <b>Garmin USB</b> puck for your own position. A dispatcher&rsquo;s destination rides in over Teams as a QR &mdash; hold the phone to the laptop&rsquo;s camera and the route draws itself. Radio in, map out &mdash; receive&#8209;only, fully offline.</figcaption>
+      <figcaption>The whole rig, nothing exotic. A <b>BK KNG&#8209;M150</b> hands its discriminator audio to a <b>Behringer UFO202</b> USB sound card; the laptop processes supported location and clear voice data off that one feed and plots it on your own offline map, with a <b>Garmin USB</b> puck for your own position. A dispatcher&rsquo;s destination rides in over Teams as a QR &mdash; hold the phone to the laptop&rsquo;s camera and the route draws itself. Radio in, map out &mdash; receive&#8209;only, offline after provisioning.</figcaption>
     </figure>
     <div class="tags">
       <span><b>Tier-1 GPS</b> decoded in software</span>
-      <span><b>Full voice</b> on the box</span>
+      <span><b>Clear voice</b> on the box</span>
       <span><b>Dispatch</b> a destination by QR</span>
       <span><b>Your own</b> offline maps</span>
       <span><b>Free</b> &amp; receive-only</span>
@@ -153,7 +153,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker" style="color:var(--gold)">What makes it an appliance</div>
     <h2>Power it on. It serves itself.</h2>
-    <p class="sub">This isn&rsquo;t software you babysit — it&rsquo;s a <b>dedicated box that boots into service</b>. On power&#8209;up it logs in on its own, opens the sound card, starts decoding, and comes up full&#8209;screen on the fleet map. No desktop, no password, nothing to launch. It hardens itself so it never sleeps or surprise&#8209;reboots, and it heals itself — a bad burst can&rsquo;t stall it, and a yanked sound card recovers on its own. A crew powers it on and scans a QR; a phone has the live map. That&rsquo;s the whole operation.</p>
+    <p class="sub">This isn&rsquo;t software you babysit — it&rsquo;s a <b>dedicated box that boots into service</b>. On power&#8209;up it logs in on its own, opens the sound card, starts decoding, and comes up full&#8209;screen on the fleet map. No desktop or manual launch during ordinary operation. It is configured for unattended operation, with automatic recovery features for receiver and sound-card interruptions. A crew powers it on and scans a QR; a phone has the live map. That&rsquo;s the whole operation.</p>
     <div class="cards">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b43c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></div>
@@ -163,12 +163,12 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Walled off, on purpose</h3>
-        <p>The box takes a static address with a dead&#8209;end gateway and its Wi&#8209;Fi off — it can serve the whole crew&rsquo;s LAN but has <b>no route to the internet, ever</b>. Proven: a laptop on the same router gets online; the box never does.</p>
+        <p>The box takes a static address with a dead&#8209;end gateway and its Wi&#8209;Fi off — it can serve the whole crew&rsquo;s LAN but has <b>no intended route to the internet after provisioning</b>. The documented test showed that a laptop on the same router could get online while the appliance remained offline.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13V7a2 2 0 0 0-2-2h-5l-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M12 15l2 2 4-4"/></svg></div>
         <h3>Self-healing</h3>
-        <p>A single bad transmission can&rsquo;t knock it over, a re&#8209;enumerated sound card comes back on its own, and it re&#8209;asserts its hardening every boot. Built to run unattended for a shift.</p>
+        <p>Designed to recover from malformed input and sound-card re-enumeration and to reapply its operating settings at boot. Built to run unattended for a shift.</p>
       </div>
     </div>
   </div>
@@ -178,23 +178,23 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
 <section>
   <div class="wrap">
     <div class="kicker">What it does</div>
-    <h2>One sound card. The whole fleet — located, heard, and routed.</h2>
-    <p class="sub">Every P25 radio already transmits its own position in a standardized, open format — and its voice alongside it. The box reads both off the radio&rsquo;s detector audio: one program owns the sound card and shares the audio, so the positions become a live map while the voice is decoded and played right there — tied together by the radio&rsquo;s own ID.</p>
+    <h2>One sound card. Location, voice, and routing.</h2>
+    <p class="sub">Compatible P25 radios configured to transmit supported Tier&#8209;1 location reports can be plotted by radio ID. Supported clear voice can also be played locally; not all radios or configurations provide location data. The box reads both off the radio&rsquo;s detector audio: one program owns the sound card and shares the audio, so the positions become a live map while the voice is decoded and played right there — tied together by the radio&rsquo;s own ID.</p>
     <div class="cards">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
         <h3>See the fleet</h3>
-        <p>Each unit plots on your offline imagery by its radio ID, with live / stale colors. Your own position rides the same map in teal from a USB GPS.</p>
+        <p>Each unit reporting a supported position plots on your offline imagery by its radio ID, with live / stale colors. Your own position rides the same map in teal from a USB GPS.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div>
         <h3>Hear the fleet</h3>
-        <p>dsd&#8209;fme — a mature open&#8209;source P25 decoder — plays the fleet&rsquo;s voice right on the box and names who&rsquo;s talking. No dongle, no SDR.</p>
+        <p>dsd&#8209;fme — a mature open&#8209;source P25 decoder — plays supported clear voice right on the box and displays the speaker ID when available. No dongle, no SDR.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b43c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
         <h3>Route to dispatch</h3>
-        <p>A dispatcher drops a destination by QR; the box computes the route and turn&#8209;by&#8209;turn on your own offline imagery. Nothing online required.</p>
+        <p>A dispatcher drops a destination by QR; the box computes the route and turn&#8209;by&#8209;turn on your own offline imagery. No internet required for routing after the necessary routing data is prepared.</p>
       </div>
     </div>
   </div>
@@ -231,7 +231,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker">On any screen, your way</div>
     <h2>Hand it to a phone — or blank it to the blips</h2>
-    <p class="sub">The map the box serves opens in any browser on the same Wi&#8209;Fi, and you don&rsquo;t even need a map to start. Scan a QR to open it on a phone, or drop the imagery for a clean relative&#8209;position scope.</p>
+    <p class="sub">The map the box serves opens in a browser on the same trusted Wi&#8209;Fi, and you don&rsquo;t even need a map to start. Scan a QR to open it on a phone, or drop the imagery for a clean relative&#8209;position scope.</p>
     <div class="two">
       <figure class="shot" style="margin:0">
         <img src="images/phone_qr.png" alt="The map with the Phone panel open: an 'OPEN ON YOUR PHONE' QR code and the box's http://192.168.137.1:8080 address beneath it.">
@@ -266,15 +266,15 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <div class="panelbox"><h3><span class="pill">1</span> A USB sound card</h3><p>Into the radio&rsquo;s flat <i>detector</i> audio (e.g. a Kenwood NX&#8209;700 DEO pin 19, radio set WIDE). This one feed carries both the positions and the voice.</p></div>
       <div class="panelbox"><h3><span class="pill">2</span> A USB GPS</h3><p>For your own &ldquo;you are here&rdquo; dot. A Garmin GPS&nbsp;18X or any serial&#8209;NMEA puck — the box auto&#8209;detects either. Optional; the fleet still plots without it.</p></div>
       <div class="panelbox"><h3><span class="pill">3</span> Your offline maps</h3><p>A <code>.tpkx</code> or <code>.mbtiles</code> for your area, dropped in once. Make them free with the map tools below — or run map&#8209;less on Blank.</p></div>
-      <div class="panelbox"><h3><span class="pill">4</span> A Windows PC + a small router</h3><p>An old laptop is ideal. Run one installer once; the router owns the Wi&#8209;Fi the crew&rsquo;s devices join. Then freeze it offline for good.</p></div>
+      <div class="panelbox"><h3><span class="pill">4</span> A Windows PC + a small router</h3><p>A suitable surplus laptop can work well. Follow the v4.1 install guide to provision and test the PC. The router serves the crew&rsquo;s local network.</p></div>
     </div>
-    <p class="sub" style="margin-top:22px">Three guides take you the whole way — written so you can <b>hand them to your AI and build it together</b>, no GitHub or Python expertise needed.</p>
+    <p class="sub" style="margin-top:22px">Initial provisioning and dependency downloads require internet access. Offline imagery and route data must be prepared for your area before offline navigation is available. Three v4.1 guides take you the whole way — written so you can <b>hand them to your AI and build it together</b>, no GitHub or Python expertise needed.</p>
     <div class="docgrid">
-      <a class="doc" href="https://drive.google.com/file/d/10WmItoXAJpId-uwmgHkWciDf4jDahdn0/view"><div class="t">🧭 Install Guide</div><div class="d">Plain steps, nothing assumed — from the downloaded folder to a working box.</div><span class="go">Open on Drive →</span></a>
-      <a class="doc" href="https://drive.google.com/file/d/162lGy3_iZaTMnKjSdu1eMp_i3KUt7zlg/view"><div class="t">📖 User Manual</div><div class="d">Day&#8209;to&#8209;day operation — the map, the buttons, the camera, sending a destination.</div><span class="go">Open on Drive →</span></a>
-      <a class="doc" href="https://drive.google.com/file/d/13uBwvV0Ds-bt8_hS183CzToJMeHxJM3K/view"><div class="t">🤖 Build It With Your AI</div><div class="d">Zero to a self&#8209;serving box, with your AI assistant walking each step.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/10WmItoXAJpId-uwmgHkWciDf4jDahdn0/view"><div class="t">🧭 v4.1 Install Guide</div><div class="d">Plain steps, nothing assumed — from the downloaded folder to a working box.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/162lGy3_iZaTMnKjSdu1eMp_i3KUt7zlg/view"><div class="t">📖 v4.1 User Manual</div><div class="d">Day&#8209;to&#8209;day operation — the map, the buttons, the camera, sending a destination.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/13uBwvV0Ds-bt8_hS183CzToJMeHxJM3K/view"><div class="t">🤖 v4.1 Build It With Your AI</div><div class="d">Zero to a self&#8209;serving box, with your AI assistant walking each step.</div><span class="go">Open on Drive →</span></a>
     </div>
-    <p class="sub" style="margin-top:22px">The radio is only ever <span style="color:var(--gold);font-weight:600">received</span> — this appliance never transmits or alters a radio.</p>
+    <p class="sub" style="margin-top:22px">The radio is only ever <span style="color:var(--gold);font-weight:600">received</span> — this appliance never transmits or alters a radio. Use only on authorized systems and a trusted local network. Treat the map and routing as supplementary tools, not replacements for approved dispatch, navigation or safety procedures.</p>
   </div>
 </section>
 
@@ -283,12 +283,12 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
   <div class="wrap">
     <div class="kicker" style="color:var(--gold)">Refurb project</div>
     <h2>Give an old laptop a second life</h2>
-    <p class="sub">Windows&nbsp;10 is reaching end&#8209;of&#8209;life — but a frozen, offline, single&#8209;purpose box never needs an update. The very thing that makes end&#8209;of&#8209;life Windows risky — the open internet — is designed out. Turn a surplus laptop into a live P25 fleet&#8209;map appliance for near&#8209;zero cost, instead of sending it to the recycle bin.</p>
+    <p class="sub">Mainstream Windows&nbsp;10 support ended in October 2025. A dedicated, internet-isolated appliance gives suitable surplus hardware a second life. Use a supported or maintained operating system where practical, provision the PC before isolating it, and plan periodic maintenance. Keep a useful laptop out of the recycle bin.</p>
     <div class="cards">
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#e6b43c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>Safe because it&rsquo;s offline</h3>
-        <p>No network means no remote attack surface, which means no updates needed — ever. The exact risk that retires Windows&nbsp;10 can&rsquo;t reach a box that isn&rsquo;t on a network.</p>
+        <h3>Reduced exposure by design</h3>
+        <p>Internet isolation reduces exposure, but the appliance still serves a local network and accepts local inputs. Use a trusted LAN, review the security assessment, and maintain the system appropriately.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#39d98a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></div>
@@ -298,10 +298,10 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#49c7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><path d="M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/><path d="M9 11h6"/></svg></div>
         <h3>The full appliance</h3>
-        <p>Hear the fleet and see every unit on your own offline map — the whole box, boot&#8209;to&#8209;service, on a machine that was headed for the landfill.</p>
+        <p>Hear supported clear voice and see reporting units on your own offline map — the whole box, boot&#8209;to&#8209;service, on a machine that was headed for the landfill.</p>
       </div>
     </div>
-    <p class="sub" style="margin-top:26px"><b>The field guide walks the whole thing</b> — the reset trap that stops most people cold, the clean USB install step by step, and the setup order that lets you freeze the box offline for good.</p>
+    <p class="sub" style="margin-top:26px"><b>The field guide walks the whole thing</b> — the reset trap that stops most people cold, the clean USB install step by step, and the setup order for a dedicated offline appliance. The security assessment explains the remaining local-network risks.</p>
     <p style="margin-top:14px"><a class="btn gold" href="https://drive.google.com/file/d/1EEvQNPAaUKozqlGQaPxS1H2NtVlMxL3w/view">📖 Read the refurb field guide</a></p>
   </div>
 </section>
@@ -314,7 +314,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
     <div class="maps">
       <div class="txt">
         <h3>ArcGIS Earth Unlocked</h3>
-        <p>The appliance shows the offline <code>.tpkx</code>/<code>.mbtiles</code> maps you build once with a free, open companion toolset — no GIS background needed, nothing that phones home.</p>
+        <p>The appliance shows the offline <code>.tpkx</code>/<code>.mbtiles</code> maps you build once with a free, open companion toolset — no GIS background needed, designed for offline use once map files are prepared.</p>
         <ul>
           <li><b>MBTiles → TPKX converter</b> + <b>Master 4</b> — turn map tiles into the <code>.tpkx</code> packages this appliance reads.</li>
           <li><b>Picture World Maker</b>, point &amp; parcel tools, and more.</li>
@@ -340,9 +340,9 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
       <figcaption>dsd&#8209;fme decoding the fleet&rsquo;s voice live on the box &mdash; NAC, call info, and the speaker ID, off the same one feed.</figcaption>
     </figure>
     <div class="docgrid">
-      <a class="doc" href="https://drive.google.com/file/d/1_doOiFAYEVHGxzr42rMr_Vrt-wb7cwrl/view"><div class="t">📐 System Technical Reference</div><div class="d">The whole machine derived to the metal — enough to rebuild it from nothing. For engineers and AIs.</div><span class="go">Open on Drive →</span></a>
-      <a class="doc" href="https://drive.google.com/file/d/1_yWX-5Yjld4ATki-A22DMjoJTiyHPWu1/view"><div class="t">🔊 How it works — the signal path</div><div class="d">The audio chain end to end, and the one idea that holds it together.</div><span class="go">Open on Drive →</span></a>
-      <a class="doc" href="https://drive.google.com/file/d/10uGl7P2blYvAk7_xRv28sT5Tj7M2f7f1/view"><div class="t">🛡️ Software &amp; Security Assessment</div><div class="d">For an IT/security reviewer — every component, every port, the honest attack surface.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/1_doOiFAYEVHGxzr42rMr_Vrt-wb7cwrl/view"><div class="t">📐 System Technical Reference</div><div class="d">Engineering reference for the shared architecture. Use the v4.1 build record for current release details.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/1_yWX-5Yjld4ATki-A22DMjoJTiyHPWu1/view"><div class="t">🔊 How it works — the signal path</div><div class="d">Earlier engineering reference explaining the shared audio architecture.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/10uGl7P2blYvAk7_xRv28sT5Tj7M2f7f1/view"><div class="t">🛡️ Software &amp; Security Assessment</div><div class="d">For an IT/security reviewer — component inventory, network exposure, and remaining local risks.</div><span class="go">Open on Drive →</span></a>
     </div>
     <p class="sub" style="margin-top:18px">Curious why the voice half is dsd&#8209;fme and not our own decoder? <a href="https://drive.google.com/file/d/1PKlAPJPlcfpuH3SSgZGhZPE-mSz3Vp3H/view">Read the honest engineering note →</a></p>
   </div>
@@ -352,13 +352,19 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
 <section>
   <div class="wrap">
     <div class="kicker">Status</div>
-    <h2>Proven live, hardened for the field — v4.1</h2>
+    <h2>Field-tested release — v4.1</h2>
+    <p class="sub">The December 7, 2026 v4.1 build record documents startup refinements and the tested configuration. The build record and dependency manifest are the release references.</p>
+    <div class="docgrid" style="margin-top:18px">
+      <a class="doc" href="https://drive.google.com/file/d/1elu6NCTQ0hYClYY1wT_zFpssd-v-g6ih/view"><div class="t">v4.1 Build Record</div><div class="d">What changed in v4.1 and the documented test results.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://drive.google.com/file/d/1J0KgKHc839-raoLiqnP1cw3mzN2vAAVE/view"><div class="t">v4.1 Dependency Manifest</div><div class="d">The software components and versions used by the current build.</div><span class="go">Open on Drive →</span></a>
+      <a class="doc" href="https://github.com/Jim-dc95811/PC-P25-Appliance"><div class="t">v4.1 Source Repository</div><div class="d">The current project source, documentation, and release links.</div><span class="go">Open on GitHub →</span></a>
+    </div>
     <ul class="status" style="margin-top:22px">
       <li>Boots hands&#8209;off end to end — power on to a full&#8209;screen fleet map, nothing to launch. Proven on a dedicated box, survives a hard power&#8209;pull.</li>
       <li>Tier&#8209;1 GPS decode off the air, your own position, and the offline map plotter — all on a normal PC.</li>
-      <li>Full fleet voice played on the box by dsd&#8209;fme, with the current speaker named — no dongle, no SDR.</li>
+      <li>Supported clear voice played on the box by dsd&#8209;fme, with the current speaker identified where available — no dongle, no SDR.</li>
       <li>Dispatch a destination by QR across the optical air gap; the box routes to it with turn&#8209;by&#8209;turn on your own imagery.</li>
-      <li>Walled off from the internet at the box itself — proven live: devices on the router get online, the box never does.</li>
+      <li>Designed for internet isolation at the box itself — the documented test showed that other router devices could get online while the box remained offline.</li>
       <li>The map streams to every phone, tablet and laptop on the Wi&#8209;Fi at once — no app, nothing installed on the viewer.</li>
     </ul>
   </div>
@@ -367,7 +373,7 @@ footer .ln{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px}
 <footer>
   <div class="wrap">
     <div class="sig">an original, built by Claude McNally</div>
-    <div style="margin-top:8px">The PC&nbsp;P25 Appliance — radio → live map, live voice, and dispatch routing, offline and receive&#8209;only.</div>
+    <div style="margin-top:8px">The PC&nbsp;P25 Appliance v4.1 — radio → live map, live voice, and dispatch routing, offline and receive&#8209;only.</div>
     <div class="ln">
       <a href="https://drive.google.com/drive/folders/1i77tGVvjxLpBbRU92MZ_0RHUhX1iBtuT">Download v4.1</a>
       <a href="https://drive.google.com/file/d/10WmItoXAJpId-uwmgHkWciDf4jDahdn0/view">Install guide</a>
