@@ -1,10 +1,10 @@
 # Claude McNally's PC P25 Receiver and GPS Map Plotter
 
-**The PC P25 Appliance is a free software package that turns a Windows computer into a P25 radio monitoring station, live GPS map plotter and navigation system using three readily available pieces of hardware: a two-way radio receiver, a USB sound card and a GPS receiver.**
+**The PC P25 Appliance is a free Windows software package that decodes supported P25 Tier 1 GPS location information from received C4FM radio signals, parses the coordinates, and plots each reporting radio by its unit ID on a live map, while playing supported clear voice communications.**
 
-The GPS receiver supplies your own position and is optional if you do not need that feature. The software uses the connected radio for supported, authorized P25 location reports and clear voice. It can operate offline after initial setup and share its map on a trusted local network.
+It uses a two-way radio receiver, a USB sound card, and an optional GPS receiver for your own position. A camera reads destination QR codes so the software can plot the destination and display on-screen turn-by-turn directions.
 
-The software is receive-only. It is not a separate piece of hardware: you supply the computer and peripherals.
+After initial setup and preparation of offline map and routing data, the software operates without an internet connection. You supply the Windows computer and hardware; the software turns them into a receive-only appliance for authorized radio traffic on a trusted local network.
 
 [Visit the public v4.1 website](https://jim-dc95811.github.io/PC-P25-Receiver-and-GPS-Map-Plotter/)
 
